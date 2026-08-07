@@ -1,0 +1,983 @@
+0 verbose cli C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node.exe C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.7
+2 info using node@v22.22.2
+3 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\jerik\Desktop\warranty_registration\frontend\.npmrc
+5 silly config load:file:C:\Users\jerik\.npmrc
+6 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\etc\npmrc
+7 verbose title npm install playwright-core
+8 verbose argv "install" "playwright-core" "--no-save" "--cache" "./npmcache1" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-06T03_34_52_802Z-
+10 verbose logfile C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-06T03_34_52_802Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest playwright-core@*
+15 silly packumentCache full:https://registry.npmjs.org/playwright-core cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http fetch GET 200 https://registry.npmjs.org/playwright-core 10179ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/playwright-core set size:undefined disposed:false
+19 silly placeDep ROOT playwright-core@1.62.1 OK for: warranty-registration-frontend@1.0.0 want: *
+20 silly reify moves {}
+21 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\fsevents
+22 silly reify mark deleted [
+22 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\fsevents'
+22 silly reify ]
+23 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-ia32-msvc
+24 silly reify mark deleted [
+24 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-ia32-msvc'
+24 silly reify ]
+25 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-arm64-msvc
+26 silly reify mark deleted [
+26 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-arm64-msvc'
+26 silly reify ]
+27 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openharmony-arm64
+28 silly reify mark deleted [
+28 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openharmony-arm64'
+28 silly reify ]
+29 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openbsd-x64
+30 silly reify mark deleted [
+30 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openbsd-x64'
+30 silly reify ]
+31 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-musl
+32 silly reify mark deleted [
+32 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-musl'
+32 silly reify ]
+33 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-gnu
+34 silly reify mark deleted [
+34 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-gnu'
+34 silly reify ]
+35 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-s390x-gnu
+36 silly reify mark deleted [
+36 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-s390x-gnu'
+36 silly reify ]
+37 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-musl
+38 silly reify mark deleted [
+38 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-musl'
+38 silly reify ]
+39 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-gnu
+40 silly reify mark deleted [
+40 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-gnu'
+40 silly reify ]
+41 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-musl
+42 silly reify mark deleted [
+42 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-musl'
+42 silly reify ]
+43 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-gnu
+44 silly reify mark deleted [
+44 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-gnu'
+44 silly reify ]
+45 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-musl
+46 silly reify mark deleted [
+46 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-musl'
+46 silly reify ]
+47 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-gnu
+48 silly reify mark deleted [
+48 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-gnu'
+48 silly reify ]
+49 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-musl
+50 silly reify mark deleted [
+50 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-musl'
+50 silly reify ]
+51 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-gnu
+52 silly reify mark deleted [
+52 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-gnu'
+52 silly reify ]
+53 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-musleabihf
+54 silly reify mark deleted [
+54 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-musleabihf'
+54 silly reify ]
+55 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-gnueabihf
+56 silly reify mark deleted [
+56 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf'
+56 silly reify ]
+57 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-x64
+58 silly reify mark deleted [
+58 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-x64'
+58 silly reify ]
+59 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-arm64
+60 silly reify mark deleted [
+60 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-arm64'
+60 silly reify ]
+61 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-x64
+62 silly reify mark deleted [
+62 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-x64'
+62 silly reify ]
+63 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-arm64
+64 silly reify mark deleted [
+64 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-arm64'
+64 silly reify ]
+65 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-android-arm64
+66 silly reify mark deleted [
+66 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm64'
+66 silly reify ]
+67 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-android-arm-eabi
+68 silly reify mark deleted [
+68 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm-eabi'
+68 silly reify ]
+69 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@napi-rs\lzma-linux-x64-gnu
+70 silly reify mark deleted [
+70 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@napi-rs\\lzma-linux-x64-gnu'
+70 silly reify ]
+71 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\win32-ia32
+72 silly reify mark deleted [
+72 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-ia32'
+72 silly reify ]
+73 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\win32-arm64
+74 silly reify mark deleted [
+74 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-arm64'
+74 silly reify ]
+75 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\sunos-x64
+76 silly reify mark deleted [
+76 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\sunos-x64'
+76 silly reify ]
+77 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openharmony-arm64
+78 silly reify mark deleted [
+78 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openharmony-arm64'
+78 silly reify ]
+79 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openbsd-x64
+80 silly reify mark deleted [
+80 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openbsd-x64'
+80 silly reify ]
+81 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openbsd-arm64
+82 silly reify mark deleted [
+82 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openbsd-arm64'
+82 silly reify ]
+83 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\netbsd-x64
+84 silly reify mark deleted [
+84 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\netbsd-x64'
+84 silly reify ]
+85 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\netbsd-arm64
+86 silly reify mark deleted [
+86 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\netbsd-arm64'
+86 silly reify ]
+87 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-x64
+88 silly reify mark deleted [
+88 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-x64'
+88 silly reify ]
+89 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-s390x
+90 silly reify mark deleted [
+90 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-s390x'
+90 silly reify ]
+91 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-riscv64
+92 silly reify mark deleted [
+92 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-riscv64'
+92 silly reify ]
+93 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-ppc64
+94 silly reify mark deleted [
+94 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-ppc64'
+94 silly reify ]
+95 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-mips64el
+96 silly reify mark deleted [
+96 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-mips64el'
+96 silly reify ]
+97 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-loong64
+98 silly reify mark deleted [
+98 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-loong64'
+98 silly reify ]
+99 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-ia32
+100 silly reify mark deleted [
+100 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-ia32'
+100 silly reify ]
+101 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-arm64
+102 silly reify mark deleted [
+102 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-arm64'
+102 silly reify ]
+103 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-arm
+104 silly reify mark deleted [
+104 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-arm'
+104 silly reify ]
+105 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\freebsd-x64
+106 silly reify mark deleted [
+106 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\freebsd-x64'
+106 silly reify ]
+107 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\freebsd-arm64
+108 silly reify mark deleted [
+108 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\freebsd-arm64'
+108 silly reify ]
+109 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\darwin-x64
+110 silly reify mark deleted [
+110 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\darwin-x64'
+110 silly reify ]
+111 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\darwin-arm64
+112 silly reify mark deleted [
+112 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\darwin-arm64'
+112 silly reify ]
+113 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-x64
+114 silly reify mark deleted [
+114 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-x64'
+114 silly reify ]
+115 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-arm64
+116 silly reify mark deleted [
+116 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-arm64'
+116 silly reify ]
+117 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-arm
+118 silly reify mark deleted [
+118 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-arm'
+118 silly reify ]
+119 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\aix-ppc64
+120 silly reify mark deleted [
+120 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\aix-ppc64'
+120 silly reify ]
+121 http cache playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz 0ms (cache hit)
+122 silly tarball no local data for playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz. Extracting by manifest.
+123 http fetch GET 200 https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz 5220ms (cache miss)
+124 warn cleanup Failed to remove some directories [
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\fsevents',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\fsevents: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-ia32-msvc',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-ia32-msvc: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-arm64-msvc',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-arm64-msvc: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openharmony-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openharmony-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openbsd-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openbsd-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-musl',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-musl: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-s390x-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-s390x-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-musl',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-musl: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-musl',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-musl: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-musl',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-musl: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-musl',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-musl: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-musleabihf',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-musleabihf: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-gnueabihf: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-android-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm-eabi',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-android-arm-eabi: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@napi-rs\\lzma-linux-x64-gnu',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@napi-rs\lzma-linux-x64-gnu: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-ia32',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\win32-ia32: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\win32-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\sunos-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\sunos-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openharmony-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openharmony-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openbsd-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openbsd-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\openbsd-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\openbsd-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\netbsd-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\netbsd-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\netbsd-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\netbsd-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-s390x',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-s390x: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-riscv64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-riscv64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-ppc64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-ppc64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-mips64el',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-mips64el: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-loong64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-loong64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-ia32',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-ia32: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\linux-arm',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\linux-arm: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\freebsd-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\freebsd-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\freebsd-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\freebsd-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\darwin-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\darwin-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\darwin-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\darwin-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-x64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-x64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-arm64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-arm64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\android-arm',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\android-arm: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ],
+124 warn cleanup   [
+124 warn cleanup     'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\aix-ppc64',
+124 warn cleanup     Error: [safe-delete] 操作失败: ERROR C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@esbuild\aix-ppc64: Error during a `trash` operation: Unknown { description: "Some operations were aborted" }
+124 warn cleanup         at trashViaBinary (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:270:15)
+124 warn cleanup         at trashItem (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:283:9)
+124 warn cleanup         at tryTrash (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:547:5)
+124 warn cleanup         at tryRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:722:5)
+124 warn cleanup         at wrappedPromisesRm (D:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\genie-safe-delete.cjs:766:15)
+124 warn cleanup         at _rm (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1352:25)
+124 warn cleanup         at [removeTrash] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:1355:21)
+124 warn cleanup         at [reifyPackages] (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:349:29)
+124 warn cleanup         at async Arborist.reify (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:149:5)
+124 warn cleanup         at async Install.exec (C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\lib\commands\install.js:150:5)
+124 warn cleanup   ]
+124 warn cleanup ]
+125 silly ADD node_modules/playwright-core
+126 silly ADD
+127 silly ADD
+128 silly ADD
+129 silly ADD
+130 silly ADD
+131 silly ADD
+132 silly ADD
+133 silly ADD
+134 silly ADD
+135 silly ADD
+136 silly ADD
+137 silly ADD
+138 silly ADD
+139 silly ADD
+140 silly ADD
+141 silly ADD
+142 silly ADD
+143 silly ADD
+144 silly ADD
+145 silly ADD
+146 silly ADD
+147 silly ADD
+148 silly ADD
+149 silly ADD
+150 silly ADD
+151 silly ADD
+152 silly ADD
+153 silly ADD
+154 silly ADD
+155 silly ADD
+156 silly ADD
+157 silly ADD
+158 silly ADD
+159 silly ADD
+160 silly ADD
+161 silly ADD
+162 silly ADD
+163 silly ADD
+164 silly ADD
+165 silly ADD
+166 silly ADD
+167 silly ADD
+168 silly ADD
+169 silly ADD
+170 silly ADD
+171 silly ADD
+172 silly ADD
+173 silly ADD
+174 silly ADD
+175 silly ADD
+176 verbose cwd C:\Users\jerik\Desktop\warranty_registration\frontend
+177 verbose os Windows_NT 10.0.26200
+178 verbose node v22.22.2
+179 verbose npm  v10.9.7
+180 verbose exit 0
+181 info ok

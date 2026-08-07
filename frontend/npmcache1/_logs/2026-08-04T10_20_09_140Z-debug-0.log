@@ -1,0 +1,572 @@
+0 verbose cli C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node.exe C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.7
+2 info using node@v22.22.2
+3 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\jerik\Desktop\warranty_registration\frontend\.npmrc
+5 silly config load:file:C:\Users\jerik\.npmrc
+6 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\etc\npmrc
+7 verbose title npm install @esbuild/win32-x64@0.25.12
+8 verbose argv "install" "@esbuild/win32-x64@0.25.12" "--no-save" "--prefer-offline" "--cache" "./npmcache1" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-04T10_20_09_140Z-
+10 verbose logfile C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-04T10_20_09_140Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest @esbuild/win32-x64@0.25.12
+15 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-x64 cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/@esbuild%2fwin32-x64 28ms (cache stale)
+17 silly packumentCache full:https://registry.npmjs.org/@esbuild%2fwin32-x64 set size:195722 disposed:false
+18 silly placeDep ROOT @esbuild/win32-x64@0.25.12 REPLACE for: warranty-registration-frontend@1.0.0 want: 0.25.12
+19 silly fetch manifest @napi-rs/lzma-linux-x64-gnu@1.5.1
+20 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2flzma-linux-x64-gnu cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/@napi-rs%2flzma-linux-x64-gnu 4ms (cache stale)
+22 silly packumentCache full:https://registry.npmjs.org/@napi-rs%2flzma-linux-x64-gnu set size:31508 disposed:false
+23 silly fetch manifest fsevents@~2.3.2
+24 silly packumentCache full:https://registry.npmjs.org/fsevents cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/fsevents 4ms (cache stale)
+26 silly packumentCache full:https://registry.npmjs.org/fsevents set size:182472 disposed:false
+27 silly fetch manifest @rollup/rollup-darwin-arm64@4.62.4
+28 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 cache-miss
+29 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 4ms (cache stale)
+30 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-arm64 set size:351064 disposed:false
+31 silly fetch manifest @rollup/rollup-android-arm64@4.62.4
+32 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm64 4ms (cache stale)
+34 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm64 set size:352622 disposed:false
+35 silly fetch manifest @rollup/rollup-win32-arm64-msvc@4.62.4
+36 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc cache-miss
+37 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc 4ms (cache stale)
+38 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-arm64-msvc set size:356150 disposed:false
+39 silly fetch manifest @rollup/rollup-freebsd-arm64@4.62.4
+40 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 cache-miss
+41 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 5ms (cache stale)
+42 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-arm64 set size:200825 disposed:false
+43 silly fetch manifest @rollup/rollup-linux-arm64-gnu@4.62.4
+44 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu cache-miss
+45 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu 4ms (cache stale)
+46 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-gnu set size:358465 disposed:false
+47 silly fetch manifest @rollup/rollup-linux-arm64-musl@4.62.4
+48 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl cache-miss
+49 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl 7ms (cache stale)
+50 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm64-musl set size:313896 disposed:false
+51 silly fetch manifest @rollup/rollup-android-arm-eabi@4.62.4
+52 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi cache-miss
+53 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi 4ms (cache stale)
+54 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-android-arm-eabi set size:356159 disposed:false
+55 silly fetch manifest @rollup/rollup-linux-arm-gnueabihf@4.62.4
+56 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf cache-miss
+57 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf 4ms (cache stale)
+58 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-gnueabihf set size:362146 disposed:false
+59 silly fetch manifest @rollup/rollup-linux-arm-musleabihf@4.62.4
+60 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf cache-miss
+61 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf 4ms (cache stale)
+62 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-arm-musleabihf set size:256363 disposed:false
+63 silly fetch manifest @rollup/rollup-win32-ia32-msvc@4.62.4
+64 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc cache-miss
+65 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc 4ms (cache stale)
+66 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-win32-ia32-msvc set size:354609 disposed:false
+67 silly fetch manifest @rollup/rollup-linux-loong64-gnu@4.62.4
+68 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu cache-miss
+69 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu 7ms (cache stale)
+70 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-gnu set size:83040 disposed:false
+71 silly fetch manifest @rollup/rollup-linux-loong64-musl@4.62.4
+72 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl cache-miss
+73 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl 3ms (cache stale)
+74 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-loong64-musl set size:45087 disposed:false
+75 silly fetch manifest @rollup/rollup-linux-riscv64-gnu@4.62.4
+76 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu cache-miss
+77 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu 4ms (cache stale)
+78 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-gnu set size:284727 disposed:false
+79 silly fetch manifest @rollup/rollup-linux-riscv64-musl@4.62.4
+80 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl cache-miss
+81 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl 3ms (cache stale)
+82 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-riscv64-musl set size:130752 disposed:false
+83 silly fetch manifest @rollup/rollup-linux-ppc64-gnu@4.62.4
+84 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu cache-miss
+85 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu 4ms (cache stale)
+86 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-gnu set size:103150 disposed:false
+87 silly fetch manifest @rollup/rollup-linux-ppc64-musl@4.62.4
+88 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl cache-miss
+89 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl 4ms (cache stale)
+90 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-ppc64-musl set size:44718 disposed:false
+91 silly fetch manifest @rollup/rollup-linux-s390x-gnu@4.62.4
+92 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu cache-miss
+93 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu 3ms (cache stale)
+94 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-s390x-gnu set size:258315 disposed:false
+95 silly fetch manifest @rollup/rollup-darwin-x64@4.62.4
+96 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 cache-miss
+97 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-darwin-x64 4ms (cache stale)
+98 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-darwin-x64 set size:346155 disposed:false
+99 silly fetch manifest @rollup/rollup-freebsd-x64@4.62.4
+100 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 cache-miss
+101 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 6ms (cache stale)
+102 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-freebsd-x64 set size:198806 disposed:false
+103 silly fetch manifest @rollup/rollup-linux-x64-gnu@4.62.4
+104 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu cache-miss
+105 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu 4ms (cache stale)
+106 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-gnu set size:353494 disposed:false
+107 silly fetch manifest @rollup/rollup-linux-x64-musl@4.62.4
+108 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl cache-miss
+109 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl 4ms (cache stale)
+110 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-linux-x64-musl set size:352884 disposed:false
+111 silly fetch manifest @rollup/rollup-openbsd-x64@4.62.4
+112 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 cache-miss
+113 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 3ms (cache stale)
+114 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openbsd-x64 set size:43551 disposed:false
+115 silly fetch manifest @rollup/rollup-openharmony-arm64@4.62.4
+116 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 cache-miss
+117 http fetch GET 200 https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 3ms (cache stale)
+118 silly packumentCache full:https://registry.npmjs.org/@rollup%2frollup-openharmony-arm64 set size:83828 disposed:false
+119 silly placeDep ROOT @napi-rs/lzma-linux-x64-gnu@1.5.1 OK for: rollup@4.62.4 want: 1.5.1
+120 silly placeDep node_modules/rollup @rollup/rollup-android-arm-eabi@4.62.4 REPLACE for: rollup@4.62.4 want: 4.62.4
+121 silly placeDep ROOT @rollup/rollup-android-arm64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+122 silly placeDep ROOT @rollup/rollup-darwin-arm64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+123 silly placeDep ROOT @rollup/rollup-darwin-x64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+124 silly placeDep ROOT @rollup/rollup-freebsd-arm64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+125 silly placeDep ROOT @rollup/rollup-freebsd-x64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+126 silly placeDep ROOT @rollup/rollup-linux-arm-gnueabihf@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+127 silly placeDep ROOT @rollup/rollup-linux-arm-musleabihf@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+128 silly placeDep ROOT @rollup/rollup-linux-arm64-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+129 silly placeDep ROOT @rollup/rollup-linux-arm64-musl@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+130 silly placeDep ROOT @rollup/rollup-linux-loong64-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+131 silly placeDep ROOT @rollup/rollup-linux-loong64-musl@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+132 silly placeDep ROOT @rollup/rollup-linux-ppc64-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+133 silly placeDep ROOT @rollup/rollup-linux-ppc64-musl@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+134 silly placeDep ROOT @rollup/rollup-linux-riscv64-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+135 silly placeDep ROOT @rollup/rollup-linux-riscv64-musl@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+136 silly placeDep ROOT @rollup/rollup-linux-s390x-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+137 silly placeDep ROOT @rollup/rollup-linux-x64-gnu@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+138 silly placeDep ROOT @rollup/rollup-linux-x64-musl@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+139 silly placeDep ROOT @rollup/rollup-openbsd-x64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+140 silly placeDep ROOT @rollup/rollup-openharmony-arm64@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+141 silly placeDep ROOT @rollup/rollup-win32-arm64-msvc@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+142 silly placeDep ROOT @rollup/rollup-win32-ia32-msvc@4.62.4 OK for: rollup@4.62.4 want: 4.62.4
+143 silly placeDep ROOT fsevents@2.3.3 OK for: rollup@4.62.4 want: ~2.3.2
+144 silly reify mark retired [
+144 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm-eabi'
+144 silly reify ]
+145 silly reify mark retired [
+145 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\autoprefixer',
+145 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer',
+145 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer.cmd',
+145 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer.ps1'
+145 silly reify ]
+146 silly reify mark retired [
+146 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\baseline-browser-mapping',
+146 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping',
+146 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping.cmd',
+146 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping.ps1'
+146 silly reify ]
+147 silly reify mark retired [
+147 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\browserslist',
+147 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist',
+147 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist.cmd',
+147 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist.ps1'
+147 silly reify ]
+148 silly reify mark retired [
+148 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\cssesc',
+148 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc',
+148 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc.cmd',
+148 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc.ps1'
+148 silly reify ]
+149 silly reify mark retired [
+149 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\esbuild',
+149 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild',
+149 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild.cmd',
+149 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild.ps1'
+149 silly reify ]
+150 silly reify mark retired [
+150 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\jiti',
+150 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti',
+150 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti.cmd',
+150 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti.ps1'
+150 silly reify ]
+151 silly reify mark retired [
+151 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\jsesc',
+151 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc',
+151 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc.cmd',
+151 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc.ps1'
+151 silly reify ]
+152 silly reify mark retired [
+152 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\json5',
+152 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5',
+152 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5.cmd',
+152 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5.ps1'
+152 silly reify ]
+153 silly reify mark retired [
+153 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\loose-envify',
+153 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify',
+153 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify.cmd',
+153 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify.ps1'
+153 silly reify ]
+154 silly reify mark retired [
+154 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\nanoid',
+154 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid',
+154 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid.cmd',
+154 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid.ps1'
+154 silly reify ]
+155 silly reify mark retired [
+155 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\resolve',
+155 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve',
+155 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve.cmd',
+155 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve.ps1'
+155 silly reify ]
+156 silly reify mark retired [
+156 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\rollup',
+156 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup',
+156 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup.cmd',
+156 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup.ps1'
+156 silly reify ]
+157 silly reify mark retired [
+157 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\semver',
+157 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver',
+157 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver.cmd',
+157 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver.ps1'
+157 silly reify ]
+158 silly reify mark retired [
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\sucrase',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase.cmd',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase.ps1',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node.cmd',
+158 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node.ps1'
+158 silly reify ]
+159 silly reify mark retired [
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\tailwindcss',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind.cmd',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind.ps1',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss.cmd',
+159 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss.ps1'
+159 silly reify ]
+160 silly reify mark retired [
+160 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\update-browserslist-db',
+160 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db',
+160 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db.cmd',
+160 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db.ps1'
+160 silly reify ]
+161 silly reify mark retired [
+161 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\vite',
+161 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite',
+161 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite.cmd',
+161 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite.ps1'
+161 silly reify ]
+162 silly reify mark retired [
+162 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@babel\\parser',
+162 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser',
+162 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser.cmd',
+162 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser.ps1'
+162 silly reify ]
+163 silly reify mark retired [
+163 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-x64'
+163 silly reify ]
+164 silly reify moves {
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm-eabi': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\.rollup-android-arm-eabi-coysSGx1',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\autoprefixer': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.autoprefixer-7EdS5ERA',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.autoprefixer-cuoO8Vok',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.autoprefixer.cmd-zPAhijjU',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\autoprefixer.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.autoprefixer.ps1-CewqbIQl',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\baseline-browser-mapping': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.baseline-browser-mapping-TGstnQaL',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.baseline-browser-mapping-yjwe1JXT',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.baseline-browser-mapping.cmd-YA7NNvPS',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\baseline-browser-mapping.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.baseline-browser-mapping.ps1-zd9bBe8r',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\browserslist': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.browserslist-hfmK8HAQ',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.browserslist-ebYj1mEg',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.browserslist.cmd-1MvkUHC5',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\browserslist.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.browserslist.ps1-p2AkA8mB',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\cssesc': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.cssesc-OjRqb5tG',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.cssesc-PnQIWXco',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.cssesc.cmd-cwRAolYh',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\cssesc.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.cssesc.ps1-4RG0qwO8',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\esbuild': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.esbuild-aAb04ZOl',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.esbuild-ynbIIpRe',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.esbuild.cmd-uVPitJAT',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\esbuild.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.esbuild.ps1-FBDkujy4',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\jiti': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.jiti-I5q5AEFG',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jiti-qRmPnPmJ',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jiti.cmd-0kQeIWhC',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jiti.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jiti.ps1-cqQBGD5B',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\jsesc': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.jsesc-z1T1k7ZT',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jsesc-hjjADAQM',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jsesc.cmd-r6R6MdM5',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\jsesc.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.jsesc.ps1-WxXNV0oD',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\json5': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.json5-rEN07U7c',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.json5-qjZJVTMC',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.json5.cmd-O6sbbzlm',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\json5.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.json5.ps1-9n8IAvTs',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\loose-envify': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.loose-envify-5LjT5vhX',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.loose-envify-r2liSpWO',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.loose-envify.cmd-UFgYLqMN',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\loose-envify.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.loose-envify.ps1-qf7agyeR',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\nanoid': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.nanoid-9QhCcfV4',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.nanoid-DrniotI2',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.nanoid.cmd-l8nWZ6w2',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\nanoid.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.nanoid.ps1-N8hGAjzL',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\resolve': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.resolve-M7yNWVYj',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.resolve-tGGmJ1a7',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.resolve.cmd-eKPBwTTb',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\resolve.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.resolve.ps1-z8wrVgPi',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\rollup': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.rollup-msWNimCQ',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.rollup-UVmh56Rz',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.rollup.cmd-xx36dctu',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\rollup.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.rollup.ps1-dpXJkkFt',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\semver': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.semver-GQR3tj1M',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.semver-vL4F4KBZ',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.semver.cmd-eyjM1iJ3',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\semver.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.semver.ps1-kk3YVOlH',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\sucrase': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.sucrase-DjzJ5B28',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase-gczTUbd3',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase.cmd-OoXhtVK0',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase.ps1-wYdFQ9DT',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase-node-rI0p236R',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase-node.cmd-T65AkFuo',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\sucrase-node.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.sucrase-node.ps1-04bB0eG8',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\tailwindcss': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.tailwindcss-sDg7nCBe',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwind-nNlS79ag',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwind.cmd-BneZxn38',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwind.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwind.ps1-74V0Dq3l',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwindcss-n2FbTl3F',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwindcss.cmd-xNu9hkCs',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\tailwindcss.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.tailwindcss.ps1-QbIQpudA',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\update-browserslist-db': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.update-browserslist-db-mpYUYXSB',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.update-browserslist-db-6JtncY0n',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.update-browserslist-db.cmd-Tx2BUZgy',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\update-browserslist-db.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.update-browserslist-db.ps1-lQRWycVo',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\vite': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.vite-PtaQCnNI',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.vite-YvEK3R6g',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.vite.cmd-vjmLUTxL',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\vite.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.vite.ps1-g5lUhIkw',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@babel\\parser': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@babel\\.parser-bjJkR05S',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.parser-EYkXY7Ju',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser.cmd': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.parser.cmd-GL31JPBO',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\parser.ps1': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\.bin\\.parser.ps1-G84C3efE',
+164 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\win32-x64': 'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@esbuild\\.win32-x64-hfB6arxZ'
+164 silly reify }
+165 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\fsevents
+166 silly reify mark deleted [
+166 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\fsevents'
+166 silly reify ]
+167 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-ia32-msvc
+168 silly reify mark deleted [
+168 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-ia32-msvc'
+168 silly reify ]
+169 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-win32-arm64-msvc
+170 silly reify mark deleted [
+170 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-win32-arm64-msvc'
+170 silly reify ]
+171 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openharmony-arm64
+172 silly reify mark deleted [
+172 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openharmony-arm64'
+172 silly reify ]
+173 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-openbsd-x64
+174 silly reify mark deleted [
+174 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-openbsd-x64'
+174 silly reify ]
+175 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-musl
+176 silly reify mark deleted [
+176 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-musl'
+176 silly reify ]
+177 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-x64-gnu
+178 silly reify mark deleted [
+178 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-x64-gnu'
+178 silly reify ]
+179 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-s390x-gnu
+180 silly reify mark deleted [
+180 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-s390x-gnu'
+180 silly reify ]
+181 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-musl
+182 silly reify mark deleted [
+182 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-musl'
+182 silly reify ]
+183 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-riscv64-gnu
+184 silly reify mark deleted [
+184 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-riscv64-gnu'
+184 silly reify ]
+185 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-musl
+186 silly reify mark deleted [
+186 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-musl'
+186 silly reify ]
+187 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-ppc64-gnu
+188 silly reify mark deleted [
+188 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-ppc64-gnu'
+188 silly reify ]
+189 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-musl
+190 silly reify mark deleted [
+190 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-musl'
+190 silly reify ]
+191 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-loong64-gnu
+192 silly reify mark deleted [
+192 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-loong64-gnu'
+192 silly reify ]
+193 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-musl
+194 silly reify mark deleted [
+194 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-musl'
+194 silly reify ]
+195 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm64-gnu
+196 silly reify mark deleted [
+196 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm64-gnu'
+196 silly reify ]
+197 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-musleabihf
+198 silly reify mark deleted [
+198 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-musleabihf'
+198 silly reify ]
+199 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-linux-arm-gnueabihf
+200 silly reify mark deleted [
+200 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-linux-arm-gnueabihf'
+200 silly reify ]
+201 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-x64
+202 silly reify mark deleted [
+202 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-x64'
+202 silly reify ]
+203 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-freebsd-arm64
+204 silly reify mark deleted [
+204 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-freebsd-arm64'
+204 silly reify ]
+205 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-x64
+206 silly reify mark deleted [
+206 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-x64'
+206 silly reify ]
+207 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-darwin-arm64
+208 silly reify mark deleted [
+208 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-darwin-arm64'
+208 silly reify ]
+209 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@rollup\rollup-android-arm64
+210 silly reify mark deleted [
+210 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@rollup\\rollup-android-arm64'
+210 silly reify ]
+211 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\@napi-rs\lzma-linux-x64-gnu
+212 silly reify mark deleted [
+212 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\@napi-rs\\lzma-linux-x64-gnu'
+212 silly reify ]
+213 verbose reify failed optional dependency C:\Users\jerik\Desktop\warranty_registration\frontend\node_modules\rollup\node_modules\@rollup\rollup-android-arm-eabi
+214 silly reify mark deleted [
+214 silly reify   'C:\\Users\\jerik\\Desktop\\warranty_registration\\frontend\\node_modules\\rollup\\node_modules\\@rollup\\rollup-android-arm-eabi'
+214 silly reify ]
+215 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser cache-miss
+216 http cache @esbuild/win32-x64@https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.12.tgz 0ms (cache hit)
+217 silly packumentCache corgi:https://registry.npmjs.org/update-browserslist-db cache-miss
+218 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss cache-miss
+219 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+220 silly packumentCache corgi:https://registry.npmjs.org/semver cache-miss
+221 silly packumentCache corgi:https://registry.npmjs.org/rollup cache-miss
+222 silly packumentCache corgi:https://registry.npmjs.org/sucrase cache-miss
+223 silly packumentCache corgi:https://registry.npmjs.org/loose-envify cache-miss
+224 silly packumentCache corgi:https://registry.npmjs.org/resolve cache-miss
+225 silly packumentCache corgi:https://registry.npmjs.org/json5 cache-miss
+226 silly packumentCache corgi:https://registry.npmjs.org/jsesc cache-miss
+227 silly packumentCache corgi:https://registry.npmjs.org/nanoid cache-miss
+228 silly packumentCache corgi:https://registry.npmjs.org/jiti cache-miss
+229 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+230 silly packumentCache corgi:https://registry.npmjs.org/cssesc cache-miss
+231 silly packumentCache corgi:https://registry.npmjs.org/baseline-browser-mapping cache-miss
+232 silly packumentCache corgi:https://registry.npmjs.org/autoprefixer cache-miss
+233 silly packumentCache corgi:https://registry.npmjs.org/browserslist cache-miss
+234 http fetch GET 200 https://registry.npmjs.org/update-browserslist-db 63ms (cache stale)
+235 silly packumentCache corgi:https://registry.npmjs.org/update-browserslist-db set size:34844 disposed:false
+236 http fetch GET 200 https://registry.npmjs.org/semver 66ms (cache stale)
+237 silly packumentCache corgi:https://registry.npmjs.org/semver set size:101435 disposed:false
+238 http fetch GET 200 https://registry.npmjs.org/resolve 67ms (cache stale)
+239 silly packumentCache corgi:https://registry.npmjs.org/resolve set size:105902 disposed:false
+240 http fetch GET 200 https://registry.npmjs.org/sucrase 69ms (cache stale)
+241 silly packumentCache corgi:https://registry.npmjs.org/sucrase set size:163085 disposed:false
+242 http fetch GET 200 https://registry.npmjs.org/@babel%2fparser 73ms (cache stale)
+243 silly packumentCache corgi:https://registry.npmjs.org/@babel%2fparser set size:337523 disposed:false
+244 http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache stale)
+245 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2291880 disposed:false
+246 http fetch GET 200 https://registry.npmjs.org/jsesc 90ms (cache stale)
+247 silly packumentCache corgi:https://registry.npmjs.org/jsesc set size:19999 disposed:false
+248 http fetch GET 200 https://registry.npmjs.org/nanoid 92ms (cache stale)
+249 silly packumentCache corgi:https://registry.npmjs.org/nanoid set size:157603 disposed:false
+250 http fetch GET 200 https://registry.npmjs.org/loose-envify 94ms (cache stale)
+251 silly packumentCache corgi:https://registry.npmjs.org/loose-envify set size:4759 disposed:false
+252 http fetch GET 200 https://registry.npmjs.org/jiti 94ms (cache stale)
+253 silly packumentCache corgi:https://registry.npmjs.org/jiti set size:233973 disposed:false
+254 http fetch GET 200 https://registry.npmjs.org/rollup 102ms (cache stale)
+255 silly packumentCache corgi:https://registry.npmjs.org/rollup set size:2598236 disposed:false
+256 http fetch GET 200 https://registry.npmjs.org/tailwindcss 123ms (cache stale)
+257 silly packumentCache corgi:https://registry.npmjs.org/tailwindcss set size:4779389 disposed:false
+258 http fetch GET 200 https://registry.npmjs.org/json5 140ms (cache stale)
+259 silly packumentCache corgi:https://registry.npmjs.org/json5 set size:37495 disposed:false
+260 http fetch GET 200 https://registry.npmjs.org/cssesc 140ms (cache stale)
+261 silly packumentCache corgi:https://registry.npmjs.org/cssesc set size:5568 disposed:false
+262 http fetch GET 200 https://registry.npmjs.org/esbuild 142ms (cache stale)
+263 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:887361 disposed:false
+264 http fetch GET 200 https://registry.npmjs.org/baseline-browser-mapping 146ms (cache stale)
+265 silly packumentCache corgi:https://registry.npmjs.org/baseline-browser-mapping set size:178507 disposed:false
+266 http fetch GET 200 https://registry.npmjs.org/browserslist 149ms (cache stale)
+267 silly packumentCache corgi:https://registry.npmjs.org/browserslist set size:276013 disposed:false
+268 http fetch GET 200 https://registry.npmjs.org/autoprefixer 152ms (cache stale)
+269 silly packumentCache corgi:https://registry.npmjs.org/autoprefixer set size:303229 disposed:false
+270 http cache https://registry.npmjs.org/sucrase/-/sucrase-3.35.1.tgz 179ms (cache hit)
+271 http fetch GET 200 https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz 179ms (cache stale)
+272 http cache https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.2.3.tgz 189ms (cache hit)
+273 http cache https://registry.npmjs.org/resolve/-/resolve-1.22.12.tgz 185ms (cache hit)
+274 http cache https://registry.npmjs.org/nanoid/-/nanoid-3.3.17.tgz 160ms (cache hit)
+275 http cache https://registry.npmjs.org/semver/-/semver-6.3.1.tgz 187ms (cache hit)
+276 http cache https://registry.npmjs.org/vite/-/vite-6.4.3.tgz 164ms (cache hit)
+277 http cache https://registry.npmjs.org/rollup/-/rollup-4.62.4.tgz 142ms (cache hit)
+278 http cache https://registry.npmjs.org/jiti/-/jiti-1.21.7.tgz 162ms (cache hit)
+279 http cache https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.19.tgz 121ms (cache hit)
+280 http cache https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz 167ms (cache hit)
+281 http cache https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz 170ms (cache hit)
+282 http cache https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz 117ms (cache hit)
+283 http cache https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz 124ms (cache hit)
+284 http cache https://registry.npmjs.org/json5/-/json5-2.2.3.tgz 126ms (cache hit)
+285 http cache https://registry.npmjs.org/browserslist/-/browserslist-4.28.7.tgz 114ms (cache hit)
+286 http cache https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.12.tgz 120ms (cache hit)
+287 http cache https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.5.4.tgz 114ms (cache hit)
+288 info run esbuild@0.25.12 postinstall node_modules/esbuild node install.js
+289 info run esbuild@0.25.12 postinstall { code: 0, signal: null }
+290 silly ADD
+291 silly ADD
+292 silly ADD
+293 silly ADD
+294 silly ADD
+295 silly ADD
+296 silly ADD
+297 silly ADD
+298 silly ADD
+299 silly ADD
+300 silly ADD
+301 silly ADD
+302 silly ADD
+303 silly ADD
+304 silly ADD
+305 silly ADD
+306 silly ADD
+307 silly ADD
+308 silly ADD
+309 silly ADD
+310 silly ADD
+311 silly ADD
+312 silly ADD
+313 silly ADD
+314 silly CHANGE node_modules/@esbuild/win32-x64
+315 silly CHANGE node_modules/@babel/parser
+316 silly CHANGE node_modules/vite
+317 silly CHANGE node_modules/update-browserslist-db
+318 silly CHANGE node_modules/tailwindcss
+319 silly CHANGE node_modules/sucrase
+320 silly CHANGE node_modules/semver
+321 silly CHANGE node_modules/rollup
+322 silly CHANGE node_modules/rollup/node_modules/@rollup/rollup-android-arm-eabi
+323 silly CHANGE node_modules/resolve
+324 silly CHANGE node_modules/nanoid
+325 silly CHANGE node_modules/loose-envify
+326 silly CHANGE node_modules/json5
+327 silly CHANGE node_modules/jsesc
+328 silly CHANGE node_modules/jiti
+329 silly CHANGE node_modules/esbuild
+330 silly CHANGE node_modules/cssesc
+331 silly CHANGE node_modules/browserslist
+332 silly CHANGE node_modules/baseline-browser-mapping
+333 silly CHANGE node_modules/autoprefixer
+334 silly REMOVE node_modules/@rollup/rollup-android-arm-eabi
+335 verbose cwd C:\Users\jerik\Desktop\warranty_registration\frontend
+336 verbose os Windows_NT 10.0.26200
+337 verbose node v22.22.2
+338 verbose npm  v10.9.7
+339 verbose exit 0
+340 info ok

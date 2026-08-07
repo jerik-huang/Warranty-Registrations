@@ -1,0 +1,18 @@
+0 verbose cli C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node.exe C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.7
+2 info using node@v22.22.2
+3 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\jerik\Desktop\warranty_registration\frontend\.npmrc
+5 silly config load:file:C:\Users\jerik\.npmrc
+6 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\etc\npmrc
+7 verbose title npm run build
+8 verbose argv "run" "build" "--cache" "./npmcache1"
+9 verbose logfile logs-max:10 dir:C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-06T06_18_34_658Z-
+10 verbose logfile C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-06T06_18_34_658Z-debug-0.log
+11 silly logfile done cleaning log files
+12 verbose cwd C:\Users\jerik\Desktop\warranty_registration\frontend
+13 verbose os Windows_NT 10.0.26200
+14 verbose node v22.22.2
+15 verbose npm  v10.9.7
+16 verbose exit 0
+17 info ok
