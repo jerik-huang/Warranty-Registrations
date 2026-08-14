@@ -32,21 +32,25 @@ import {
   createFieldOption,
   updateFieldOption,
 } from '../api'
+import { useT } from '../i18n'
 
 const { Title, Text } = Typography
 
-const FIELD_TYPES = [
-  { value: 'text', label: 'Text' },
-  { value: 'textarea', label: 'Textarea' },
-  { value: 'email', label: 'Email' },
-  { value: 'phone', label: 'Phone' },
-  { value: 'single_select', label: 'Single Select' },
-  { value: 'multi_select', label: 'Multi Select' },
-]
-
-const SELECT_TYPES = ['single_select', 'multi_select']
+const SELECT_TYPES = ['single_select', 'multi_select', 'search_select']
 
 export default function FormConfig() {
+  const t = useT()
+  // Field type dropdown options (labels are language-aware).
+  const FIELD_TYPES = [
+    { value: 'text', label: t('fc.type.text') },
+    { value: 'textarea', label: t('fc.type.textarea') },
+    { value: 'email', label: t('fc.type.email') },
+    { value: 'phone', label: t('fc.type.phone') },
+    { value: 'single_select', label: t('fc.type.single') },
+    { value: 'multi_select', label: t('fc.type.multi') },
+    { value: 'search_select', label: t('fc.type.search') },
+  ]
+
   // Fields state
   const [fields, setFields] = useState([])
   const [loading, setLoading] = useState(false)
@@ -76,13 +80,12 @@ export default function FormConfig() {
       .then((data) => {
         const sorted = [...data].sort((a, b) => a.sort_order - b.sort_order)
         setFields(sorted)
-        // Auto-select first field if nothing selected
         if (sorted.length > 0 && !selectedFieldId) {
           setSelectedFieldId(sorted[0].id)
         }
       })
       .catch(() => {
-        message.error('Failed to load form fields')
+        message.error(t('fc.failedLoad'))
       })
       .finally(() => {
         setLoading(false)
@@ -126,14 +129,14 @@ export default function FormConfig() {
         enabled: values.enabled !== undefined ? values.enabled : true,
         sort_order: values.sort_order || 0,
       })
-      message.success('Field created successfully')
+      message.success(t('fc.created'))
       setAddFieldModalOpen(false)
       addFieldForm.resetFields()
       fetchFields()
     } catch (err) {
       if (err?.errorFields) return // validation error
       const detail =
-        err?.response?.data?.detail || 'Failed to create field'
+        err?.response?.data?.detail || t('fc.failedCreate')
       message.error(detail)
     }
   }
@@ -152,12 +155,12 @@ export default function FormConfig() {
         placeholder: values.placeholder || null,
         help_text: values.help_text || null,
       })
-      message.success('Field updated successfully')
+      message.success(t('fc.updated'))
       fetchFields()
     } catch (err) {
       if (err?.errorFields) return
       const detail =
-        err?.response?.data?.detail || 'Failed to update field'
+        err?.response?.data?.detail || t('fc.failedUpdate')
       message.error(detail)
     } finally {
       setSavingField(false)
@@ -168,11 +171,13 @@ export default function FormConfig() {
   const handleToggleEnabled = async (field, checked) => {
     try {
       await updateFormField(field.id, { enabled: checked })
-      message.success(`Field ${checked ? 'enabled' : 'disabled'}`)
+      message.success(
+        t('fc.enabledMsg', { state: checked ? t('fc.enabledState') : t('fc.disabledState') })
+      )
       fetchFields()
     } catch (err) {
       const detail =
-        err?.response?.data?.detail || 'Failed to update field'
+        err?.response?.data?.detail || t('fc.failedUpdate')
       message.error(detail)
     }
   }
@@ -189,15 +194,14 @@ export default function FormConfig() {
     setSortLoading(true)
 
     try {
-      // Swap sort_order values
       await Promise.all([
         updateFormField(field.id, { sort_order: targetField.sort_order }),
         updateFormField(targetField.id, { sort_order: field.sort_order }),
       ])
-      message.success('Order updated')
+      message.success(t('fc.orderUpdated'))
       fetchFields()
     } catch (err) {
-      message.error('Failed to update order')
+      message.error(t('fc.failedOrder'))
     } finally {
       setSortLoading(false)
     }
@@ -210,7 +214,7 @@ export default function FormConfig() {
   // Handle add option
   const handleAddOption = async () => {
     if (!newOptionValue.trim() || !newOptionLabel.trim()) {
-      message.warning('Please fill in both option value and label')
+      message.warning(t('fc.fillBoth'))
       return
     }
     setOptionSaving(true)
@@ -221,14 +225,14 @@ export default function FormConfig() {
         enabled: true,
         sort_order: (selectedField?.options?.length || 0) + 1,
       })
-      message.success('Option added successfully')
+      message.success(t('fc.optionAdded'))
       setNewOptionValue('')
       setNewOptionLabel('')
       setAddOptionVisible(false)
       fetchFields()
     } catch (err) {
       const detail =
-        err?.response?.data?.detail || 'Failed to add option'
+        err?.response?.data?.detail || t('fc.failedOption')
       message.error(detail)
     } finally {
       setOptionSaving(false)
@@ -239,11 +243,11 @@ export default function FormConfig() {
   const handleUpdateOption = async (optionId, data) => {
     try {
       await updateFieldOption(optionId, data)
-      message.success('Option updated')
+      message.success(t('fc.optionUpdated'))
       fetchFields()
     } catch (err) {
       const detail =
-        err?.response?.data?.detail || 'Failed to update option'
+        err?.response?.data?.detail || t('fc.failedOption')
       message.error(detail)
     }
   }
@@ -266,10 +270,10 @@ export default function FormConfig() {
         updateFieldOption(option.id, { sort_order: targetOption.sort_order }),
         updateFieldOption(targetOption.id, { sort_order: option.sort_order }),
       ])
-      message.success('Option order updated')
+      message.success(t('fc.optionOrderUpdated'))
       fetchFields()
     } catch (err) {
-      message.error('Failed to update option order')
+      message.error(t('fc.failedOrder'))
     }
   }
 
@@ -280,7 +284,7 @@ export default function FormConfig() {
   // Field list columns
   const fieldColumns = [
     {
-      title: 'Label',
+      title: t('fc.label'),
       dataIndex: 'label',
       key: 'label',
       ellipsis: true,
@@ -294,25 +298,25 @@ export default function FormConfig() {
       ),
     },
     {
-      title: 'Type',
+      title: t('fc.type'),
       dataIndex: 'field_type',
       key: 'field_type',
       width: 120,
       render: (text) => {
-        const ft = FIELD_TYPES.find((t) => t.value === text)
+        const ft = FIELD_TYPES.find((tp) => tp.value === text)
         return <Tag>{ft ? ft.label : text}</Tag>
       },
     },
     {
-      title: 'Req',
+      title: t('fc.req'),
       dataIndex: 'required',
       key: 'required',
       width: 60,
       render: (val) =>
-        val ? <Tag color="red">Yes</Tag> : <Tag>No</Tag>,
+        val ? <Tag color="red">{t('common.yes')}</Tag> : <Tag>{t('common.no')}</Tag>,
     },
     {
-      title: 'On',
+      title: t('fc.on'),
       dataIndex: 'enabled',
       key: 'enabled',
       width: 60,
@@ -325,12 +329,12 @@ export default function FormConfig() {
       ),
     },
     {
-      title: 'Order',
+      title: t('fc.order'),
       key: 'order',
       width: 80,
       render: (_, record, index) => (
         <Space size={0}>
-          <Tooltip title="Move up">
+          <Tooltip title={t('fc.moveUp')}>
             <Button
               type="text"
               size="small"
@@ -339,7 +343,7 @@ export default function FormConfig() {
               onClick={() => handleMoveField(record, 'up')}
             />
           </Tooltip>
-          <Tooltip title="Move down">
+          <Tooltip title={t('fc.moveDown')}>
             <Button
               type="text"
               size="small"
@@ -356,13 +360,13 @@ export default function FormConfig() {
   // Option table columns
   const optionColumns = [
     {
-      title: 'Value',
+      title: t('fc.optionValue'),
       dataIndex: 'option_value',
       key: 'option_value',
       width: 150,
     },
     {
-      title: 'Label',
+      title: t('fc.optionLabel'),
       dataIndex: 'option_label',
       key: 'option_label',
       render: (text, record) => (
@@ -370,7 +374,6 @@ export default function FormConfig() {
           value={text}
           size="small"
           onChange={(e) => {
-            // Update local state for immediate feedback
             setFields((prev) =>
               prev.map((f) => {
                 if (f.id !== selectedFieldId) return f
@@ -395,13 +398,13 @@ export default function FormConfig() {
       ),
     },
     {
-      title: 'Order',
+      title: t('fc.optionOrder'),
       dataIndex: 'sort_order',
       key: 'sort_order',
       width: 80,
     },
     {
-      title: 'Enabled',
+      title: t('fc.optionEnabled'),
       dataIndex: 'enabled',
       key: 'enabled',
       width: 80,
@@ -416,7 +419,7 @@ export default function FormConfig() {
       ),
     },
     {
-      title: 'Sort',
+      title: t('fc.optionSort'),
       key: 'sort',
       width: 80,
       render: (_, record) => {
@@ -426,7 +429,7 @@ export default function FormConfig() {
         const index = options.findIndex((o) => o.id === record.id)
         return (
           <Space size={0}>
-            <Tooltip title="Move up">
+            <Tooltip title={t('fc.moveUp')}>
               <Button
                 type="text"
                 size="small"
@@ -435,7 +438,7 @@ export default function FormConfig() {
                 onClick={() => handleMoveOption(record, 'up')}
               />
             </Tooltip>
-            <Tooltip title="Move down">
+            <Tooltip title={t('fc.moveDown')}>
               <Button
                 type="text"
                 size="small"
@@ -463,14 +466,14 @@ export default function FormConfig() {
         style={{ marginBottom: 16 }}
       >
         <Title level={4} style={{ margin: 0 }}>
-          Form Configuration
+          {t('fc.title')}
         </Title>
         <Button
           type="primary"
           icon={<PlusOutlined />}
           onClick={() => setAddFieldModalOpen(true)}
         >
-          Add Field
+          {t('fc.addField')}
         </Button>
       </Row>
 
@@ -478,7 +481,7 @@ export default function FormConfig() {
         {/* Left: Field list */}
         <Col xs={24} lg={10}>
           <Card
-            title="Form Fields"
+            title={t('fc.formFields')}
             size="small"
             styles={{ body: { padding: 0 } }}
           >
@@ -500,7 +503,7 @@ export default function FormConfig() {
                 style: { cursor: 'pointer' },
               })}
               locale={{
-                emptyText: <Empty description="No fields configured" />,
+                emptyText: <Empty description={t('fc.noFields')} />,
               }}
             />
           </Card>
@@ -510,7 +513,7 @@ export default function FormConfig() {
         <Col xs={24} lg={14}>
           {selectedField ? (
             <Card
-              title={`Edit Field: ${selectedField.label}`}
+              title={`${t('fc.editField')}: ${selectedField.label}`}
               size="small"
             >
               <Form
@@ -522,9 +525,9 @@ export default function FormConfig() {
                   <Col span={12}>
                     <Form.Item
                       name="label"
-                      label="Label"
+                      label={t('fc.label')}
                       rules={[
-                        { required: true, message: 'Label is required' },
+                        { required: true, message: t('fc.labelReq') },
                       ]}
                     >
                       <Input />
@@ -533,9 +536,9 @@ export default function FormConfig() {
                   <Col span={12}>
                     <Form.Item
                       name="field_type"
-                      label="Field Type"
+                      label={t('fc.type')}
                       rules={[
-                        { required: true, message: 'Type is required' },
+                        { required: true, message: t('fc.typeReq') },
                       ]}
                     >
                       <Select
@@ -548,21 +551,21 @@ export default function FormConfig() {
 
                 <Row gutter={12}>
                   <Col span={8}>
-                    <Form.Item name="required" label="Required">
+                    <Form.Item name="required" label={t('fc.req')}>
                       <Switch />
                     </Form.Item>
                   </Col>
                   <Col span={8}>
-                    <Form.Item name="enabled" label="Enabled">
+                    <Form.Item name="enabled" label={t('fc.on')}>
                       <Switch />
                     </Form.Item>
                   </Col>
                   <Col span={8}>
                     <Form.Item
                       name="sort_order"
-                      label="Sort Order"
+                      label={t('fc.order')}
                       rules={[
-                        { required: true, message: 'Sort order is required' },
+                        { required: true, message: t('fc.sortReq') },
                       ]}
                     >
                       <InputNumber min={0} style={{ width: '100%' }} />
@@ -570,14 +573,14 @@ export default function FormConfig() {
                   </Col>
                 </Row>
 
-                <Form.Item name="placeholder" label="Placeholder">
-                  <Input placeholder="Enter placeholder text" />
+                <Form.Item name="placeholder" label={t('fc.placeholder')}>
+                  <Input placeholder={t('fc.placeholder')} />
                 </Form.Item>
 
-                <Form.Item name="help_text" label="Help Text">
+                <Form.Item name="help_text" label={t('fc.helpText')}>
                   <Input.TextArea
                     rows={2}
-                    placeholder="Enter help text shown below the field"
+                    placeholder={t('fc.helpText')}
                   />
                 </Form.Item>
 
@@ -588,7 +591,7 @@ export default function FormConfig() {
                     onClick={handleSaveField}
                     loading={savingField}
                   >
-                    Save Changes
+                    {t('fc.saveChanges')}
                   </Button>
                 </Form.Item>
               </Form>
@@ -596,7 +599,7 @@ export default function FormConfig() {
               {/* Options management for select types */}
               {SELECT_TYPES.includes(selectedField.field_type) && (
                 <>
-                  <Divider>Options Management</Divider>
+                  <Divider>{t('fc.optionsManagement')}</Divider>
                   <div style={{ marginBottom: 12 }}>
                     <Button
                       size="small"
@@ -604,7 +607,7 @@ export default function FormConfig() {
                       icon={<PlusOutlined />}
                       onClick={() => setAddOptionVisible(!addOptionVisible)}
                     >
-                      Add Option
+                      {t('fc.addOption')}
                     </Button>
                   </div>
 
@@ -614,7 +617,7 @@ export default function FormConfig() {
                       <Row gutter={8}>
                         <Col span={8}>
                           <Input
-                            placeholder="Option Value"
+                            placeholder={t('fc.optionValue')}
                             value={newOptionValue}
                             onChange={(e) =>
                               setNewOptionValue(e.target.value)
@@ -624,7 +627,7 @@ export default function FormConfig() {
                         </Col>
                         <Col span={10}>
                           <Input
-                            placeholder="Option Label"
+                            placeholder={t('fc.optionLabel')}
                             value={newOptionLabel}
                             onChange={(e) =>
                               setNewOptionLabel(e.target.value)
@@ -640,7 +643,7 @@ export default function FormConfig() {
                               onClick={handleAddOption}
                               loading={optionSaving}
                             >
-                              Add
+                              {t('common.add')}
                             </Button>
                             <Button
                               size="small"
@@ -650,7 +653,7 @@ export default function FormConfig() {
                                 setNewOptionLabel('')
                               }}
                             >
-                              Cancel
+                              {t('common.cancel')}
                             </Button>
                           </Space>
                         </Col>
@@ -667,7 +670,7 @@ export default function FormConfig() {
                     scroll={{ y: 300 }}
                     locale={{
                       emptyText: (
-                        <Empty description="No options yet" />
+                        <Empty description={t('fc.noOptions')} />
                       ),
                     }}
                   />
@@ -679,15 +682,14 @@ export default function FormConfig() {
                 <>
                   <Divider />
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Options management is only available for select-type fields
-                    (single_select, multi_select).
+                    {t('fc.selectOnlyNote')}
                   </Text>
                 </>
               )}
             </Card>
           ) : (
             <Card>
-              <Empty description="Select a field from the left to edit" />
+              <Empty description={t('fc.noFields')} />
             </Card>
           )}
         </Col>
@@ -695,15 +697,15 @@ export default function FormConfig() {
 
       {/* Add Field Modal */}
       <Modal
-        title="Add New Field"
+        title={t('fc.addField')}
         open={addFieldModalOpen}
         onOk={handleAddField}
         onCancel={() => {
           setAddFieldModalOpen(false)
           addFieldForm.resetFields()
         }}
-        okText="Create"
-        cancelText="Cancel"
+        okText={t('common.create')}
+        cancelText={t('common.cancel')}
       >
         <Form
           form={addFieldForm}
@@ -717,53 +719,52 @@ export default function FormConfig() {
         >
           <Form.Item
             name="field_key"
-            label="Field Key"
+            label={t('fc.fieldKey')}
             rules={[
-              { required: true, message: 'Field key is required' },
+              { required: true, message: t('fc.fieldKeyReq') },
               {
                 pattern: /^[a-zA-Z_][a-zA-Z0-9_]*$/,
-                message:
-                  'Use only letters, numbers, and underscores (must start with letter or underscore)',
+                message: t('fc.fieldKeyPattern'),
               },
             ]}
-            extra="Unique identifier, e.g. name, email, product"
+            extra={t('fc.fieldKeyExtra')}
           >
             <Input placeholder="e.g. customer_name" />
           </Form.Item>
 
           <Form.Item
             name="label"
-            label="Label"
-            rules={[{ required: true, message: 'Label is required' }]}
+            label={t('fc.label')}
+            rules={[{ required: true, message: t('fc.labelReq') }]}
           >
             <Input placeholder="e.g. Customer Name" />
           </Form.Item>
 
           <Form.Item
             name="field_type"
-            label="Field Type"
-            rules={[{ required: true, message: 'Type is required' }]}
+            label={t('fc.type')}
+            rules={[{ required: true, message: t('fc.typeReq') }]}
           >
             <Select options={FIELD_TYPES} />
           </Form.Item>
 
           <Row gutter={12}>
             <Col span={8}>
-              <Form.Item name="required" label="Required" valuePropName="checked">
+              <Form.Item name="required" label={t('fc.req')} valuePropName="checked">
                 <Switch />
               </Form.Item>
             </Col>
             <Col span={8}>
-              <Form.Item name="enabled" label="Enabled" valuePropName="checked">
+              <Form.Item name="enabled" label={t('fc.on')} valuePropName="checked">
                 <Switch />
               </Form.Item>
             </Col>
             <Col span={8}>
               <Form.Item
                 name="sort_order"
-                label="Sort Order"
+                label={t('fc.order')}
                 rules={[
-                  { required: true, message: 'Sort order is required' },
+                  { required: true, message: t('fc.sortReq') },
                 ]}
               >
                 <InputNumber min={0} style={{ width: '100%' }} />
@@ -771,14 +772,14 @@ export default function FormConfig() {
             </Col>
           </Row>
 
-          <Form.Item name="placeholder" label="Placeholder">
-            <Input placeholder="Enter placeholder text" />
+          <Form.Item name="placeholder" label={t('fc.placeholder')}>
+            <Input placeholder={t('fc.placeholder')} />
           </Form.Item>
 
-          <Form.Item name="help_text" label="Help Text">
+          <Form.Item name="help_text" label={t('fc.helpText')}>
             <Input.TextArea
               rows={2}
-              placeholder="Enter help text shown below the field"
+              placeholder={t('fc.helpText')}
             />
           </Form.Item>
         </Form>

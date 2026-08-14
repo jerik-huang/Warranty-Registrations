@@ -9,22 +9,35 @@ import {
   Button,
   Row,
   Col,
+  Space,
   Typography,
+  message,
+  Popconfirm,
 } from 'antd'
-import { SearchOutlined, ReloadOutlined } from '@ant-design/icons'
+import { SearchOutlined, ReloadOutlined, DownloadOutlined, PlusOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
-import { getWarranties, getFormFields } from '../api'
+import { getWarranties, getFormFields, exportWarranties, deleteWarranty } from '../api'
+import { useFormatTime } from '../utils/time'
+import { useAuthStore } from '../store/auth'
+import { useT } from '../i18n'
 
 const { RangePicker } = DatePicker
 const { Title } = Typography
 
 export default function WarrantyList() {
   const navigate = useNavigate()
+  const t = useT()
+  const hasPerm = useAuthStore((state) => state.hasPerm)
+  const canExport = hasPerm('warranty:export')
+  const canWrite = hasPerm('warranty:write')
+  const canDelete = hasPerm('warranty:delete')
+  const formatTime = useFormatTime()
 
   // Data state
   const [data, setData] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
+  const [exportLoading, setExportLoading] = useState(false)
 
   // Filter state
   const [page, setPage] = useState(1)
@@ -39,10 +52,6 @@ export default function WarrantyList() {
   const [platformOptions, setPlatformOptions] = useState([])
   const [productOptions, setProductOptions] = useState([])
 
-  // Fetch filter options from admin form-fields API.
-  // Uses the admin endpoint (instead of the public /api/form) so that
-  // disabled fields/options are still available for filtering historical
-  // records that may reference them.
   useEffect(() => {
     getFormFields()
       .then((fields) => {
@@ -60,13 +69,9 @@ export default function WarrantyList() {
       })
   }, [])
 
-  // Fetch warranty list
-  const fetchData = useCallback(() => {
-    setLoading(true)
-    const params = {
-      page,
-      page_size: pageSize,
-    }
+  // Build the active filter params (shared by list fetch and export).
+  const buildParams = useCallback(() => {
+    const params = {}
     if (keyword) params.keyword = keyword
     if (platform) params.platform = platform
     if (product) params.product = product
@@ -76,8 +81,13 @@ export default function WarrantyList() {
     if (dateRange && dateRange[1]) {
       params.end_date = dateRange[1].format('YYYY-MM-DDT23:59:59')
     }
+    return params
+  }, [keyword, platform, product, dateRange])
 
-    getWarranties(params)
+  // Fetch warranty list
+  const fetchData = useCallback(() => {
+    setLoading(true)
+    getWarranties({ page, page_size: pageSize, ...buildParams() })
       .then((res) => {
         setData(res.items || [])
         setTotal(res.total || 0)
@@ -89,7 +99,23 @@ export default function WarrantyList() {
       .finally(() => {
         setLoading(false)
       })
-  }, [page, pageSize, keyword, platform, product, dateRange])
+  }, [page, pageSize, buildParams])
+
+  // Handle export (CSV / XLSX)
+  const handleExport = (format) => {
+    if (!canExport) return
+    setExportLoading(true)
+    exportWarranties(buildParams(), format)
+      .then(() => {
+        message.success(t('wl.exportSuccess', { fmt: format.toUpperCase() }))
+      })
+      .catch(() => {
+        message.error(t('wl.exportFailed'))
+      })
+      .finally(() => {
+        setExportLoading(false)
+      })
+  }
 
   useEffect(() => {
     fetchData()
@@ -101,25 +127,21 @@ export default function WarrantyList() {
     setPage(1)
   }
 
-  // Handle platform change
   const handlePlatformChange = (value) => {
     setPlatform(value || undefined)
     setPage(1)
   }
 
-  // Handle product change
   const handleProductChange = (value) => {
     setProduct(value || undefined)
     setPage(1)
   }
 
-  // Handle date range change
   const handleDateChange = (dates) => {
     setDateRange(dates)
     setPage(1)
   }
 
-  // Handle reset
   const handleReset = () => {
     setKeywordInput('')
     setKeyword('')
@@ -129,68 +151,131 @@ export default function WarrantyList() {
     setPage(1)
   }
 
+  const handleDelete = async (id) => {
+    try {
+      await deleteWarranty(id)
+      message.success(t('wl.deleted'))
+      fetchData()
+    } catch (err) {
+      const detail = err?.response?.data?.detail
+      message.error(typeof detail === 'string' ? detail : t('wl.noPermission'))
+    }
+  }
+
   // Table columns
   const columns = [
     {
-      title: 'Submitted At',
+      title: t('wl.col.submittedAt'),
       dataIndex: 'created_at',
       key: 'created_at',
-      width: 180,
-      render: (text) => (text ? dayjs(text).format('YYYY-MM-DD HH:mm:ss') : '-'),
+      width: 260,
+      render: (text) => formatTime(text),
       sorter: true,
     },
     {
-      title: 'Name',
+      title: t('wl.col.name'),
       dataIndex: 'name',
       key: 'name',
       width: 120,
       ellipsis: true,
     },
     {
-      title: 'Email',
+      title: t('wl.col.email'),
       dataIndex: 'email',
       key: 'email',
       width: 200,
       ellipsis: true,
     },
     {
-      title: 'Phone',
+      title: t('wl.col.phone'),
       dataIndex: 'phone',
       key: 'phone',
       width: 140,
     },
     {
-      title: 'Platform',
+      title: t('wl.col.platform'),
       dataIndex: 'platform_value',
       key: 'platform_value',
       width: 120,
     },
     {
-      title: 'Product',
+      title: t('wl.col.product'),
       dataIndex: 'product_value',
       key: 'product_value',
       width: 120,
     },
     {
-      title: 'SN Code',
+      title: t('wl.col.sn'),
       dataIndex: 'sn_code',
       key: 'sn_code',
       width: 160,
     },
-  ]
+    (canWrite || canDelete) && {
+      title: t('wl.col.actions'),
+      key: 'actions',
+      width: 150,
+      fixed: 'right',
+      render: (_, record) => (
+        <Space size="small">
+          {canWrite && (
+            <Button
+              type="link"
+              size="small"
+              onClick={() => navigate(`/admin/warranties/${record.id}`)}
+            >
+              {t('common.edit')}
+            </Button>
+          )}
+          {canDelete && (
+            <Popconfirm
+              title={t('wl.deleteConfirm')}
+              okText={t('common.delete')}
+              cancelText={t('common.cancel')}
+              okButtonProps={{ danger: true }}
+              onConfirm={() => handleDelete(record.id)}
+            >
+              <Button type="link" size="small" danger>
+                {t('common.delete')}
+              </Button>
+            </Popconfirm>
+          )}
+        </Space>
+      ),
+    },
+  ].filter(Boolean)
 
   return (
     <div>
-      <Title level={4} style={{ marginBottom: 24 }}>
-        Warranty Registrations
-      </Title>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: 16,
+          flexWrap: 'wrap',
+          gap: 8,
+        }}
+      >
+        <Title level={4} style={{ margin: 0 }}>
+          {t('wl.title')}
+        </Title>
+        {canWrite && (
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => navigate('/admin/warranties/new')}
+          >
+            {t('wl.newRegistration')}
+          </Button>
+        )}
+      </div>
 
       {/* Filters */}
       <Card style={{ marginBottom: 16 }} styles={{ body: { padding: '16px 24px' } }}>
         <Row gutter={[16, 12]}>
           <Col xs={24} sm={12} md={8} lg={6}>
             <Input.Search
-              placeholder="Search name, email, phone, SN..."
+              placeholder={t('wl.searchPlaceholder')}
               value={keywordInput}
               onChange={(e) => setKeywordInput(e.target.value)}
               onSearch={handleSearch}
@@ -200,7 +285,7 @@ export default function WarrantyList() {
           </Col>
           <Col xs={24} sm={12} md={6} lg={4}>
             <Select
-              placeholder="Filter by Platform"
+              placeholder={t('wl.filterPlatform')}
               value={platform}
               onChange={handlePlatformChange}
               allowClear
@@ -213,7 +298,7 @@ export default function WarrantyList() {
           </Col>
           <Col xs={24} sm={12} md={6} lg={4}>
             <Select
-              placeholder="Filter by Product"
+              placeholder={t('wl.filterProduct')}
               value={product}
               onChange={handleProductChange}
               allowClear
@@ -237,9 +322,29 @@ export default function WarrantyList() {
               onClick={handleReset}
               block
             >
-              Reset
+              {t('common.reset')}
             </Button>
           </Col>
+          {canExport && (
+            <Col xs={24} sm={24} md={8} lg={6}>
+              <Space wrap>
+                <Button
+                  icon={<DownloadOutlined />}
+                  onClick={() => handleExport('csv')}
+                  loading={exportLoading}
+                >
+                  {t('wl.exportCsv')}
+                </Button>
+                <Button
+                  icon={<DownloadOutlined />}
+                  onClick={() => handleExport('xlsx')}
+                  loading={exportLoading}
+                >
+                  {t('wl.exportExcel')}
+                </Button>
+              </Space>
+            </Col>
+          )}
         </Row>
       </Card>
 
@@ -250,14 +355,14 @@ export default function WarrantyList() {
           columns={columns}
           dataSource={data}
           loading={loading}
-          scroll={{ x: 1000 }}
+          scroll={{ x: 1100 }}
           pagination={{
             current: page,
             pageSize: pageSize,
             total: total,
             showSizeChanger: true,
             showQuickJumper: true,
-            showTotal: (total) => `Total ${total} records`,
+            showTotal: (total) => t('common.total', { n: total }),
             onChange: (p, ps) => {
               setPage(p)
               setPageSize(ps)

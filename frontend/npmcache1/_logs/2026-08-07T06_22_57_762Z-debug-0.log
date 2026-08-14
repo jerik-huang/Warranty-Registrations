@@ -1,0 +1,20 @@
+0 verbose cli C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node.exe C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.7
+2 info using node@v22.22.2
+3 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\jerik\Desktop\warranty_registration\frontend\.npmrc
+5 silly config load:file:C:\Users\jerik\.npmrc
+6 silly config load:file:C:\Users\jerik\.workbuddy\binaries\node\versions\22.22.2\etc\npmrc
+7 verbose title npm ls
+8 verbose argv "ls" "--depth" "0" "--cache" "./npmcache1"
+9 verbose logfile logs-max:10 dir:C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-07T06_22_57_762Z-
+10 verbose logfile C:\Users\jerik\Desktop\warranty_registration\frontend\npmcache1\_logs\2026-08-07T06_22_57_762Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+14 verbose cwd C:\Users\jerik\Desktop\warranty_registration\frontend
+15 verbose os Windows_NT 10.0.26200
+16 verbose node v22.22.2
+17 verbose npm  v10.9.7
+18 verbose exit 0
+19 info ok

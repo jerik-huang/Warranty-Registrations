@@ -12,12 +12,13 @@ Admin endpoints (require authentication):
     PATCH  /api/admin/field-options/{id}     – Update / disable an option
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_admin
+from app.audit import record_audit
 from app.database import get_db
 from app.models import AdminUser, FormField, FieldOption
+from app.rbac import require_permission
 from app.schemas import (
     FieldOptionCreate,
     FieldOptionOut,
@@ -87,7 +88,7 @@ def get_public_form(db: Session = Depends(get_db)):
 )
 def get_all_fields(
     db: Session = Depends(get_db),
-    admin: AdminUser = Depends(get_current_admin),
+    admin: AdminUser = Depends(require_permission("form:read")),
 ):
     """Return all form fields (including disabled), sorted by sort_order."""
     fields = (
@@ -105,7 +106,8 @@ def get_all_fields(
 def create_field(
     field_in: FormFieldCreate,
     db: Session = Depends(get_db),
-    admin: AdminUser = Depends(get_current_admin),
+    admin: AdminUser = Depends(require_permission("form:write")),
+    request: Request = None,
 ):
     """Create a new form field.  field_key must be unique."""
     existing = (
@@ -123,6 +125,13 @@ def create_field(
     db.add(field)
     db.commit()
     db.refresh(field)
+    record_audit(
+        db, request, "field.create",
+        actor_type="admin", actor_id=admin.id, actor_name=admin.username,
+        target_type="form_field", target_id=field.id,
+        summary=f"Created field '{field.field_key}' ({field.label})",
+        detail=field_in.model_dump(),
+    )
     return field
 
 
@@ -135,7 +144,8 @@ def update_field(
     id: int,
     field_in: FormFieldUpdate,
     db: Session = Depends(get_db),
-    admin: AdminUser = Depends(get_current_admin),
+    admin: AdminUser = Depends(require_permission("form:write")),
+    request: Request = None,
 ):
     """
     Update a form field's attributes or disable it (enabled=false).
@@ -146,11 +156,19 @@ def update_field(
         raise HTTPException(status_code=404, detail="Field not found")
 
     update_data = field_in.model_dump(exclude_unset=True)
+    before = {k: getattr(field, k) for k in update_data.keys()}
     for key, value in update_data.items():
         setattr(field, key, value)
 
     db.commit()
     db.refresh(field)
+    record_audit(
+        db, request, "field.update",
+        actor_type="admin", actor_id=admin.id, actor_name=admin.username,
+        target_type="form_field", target_id=id,
+        summary=f"Updated field '{field.field_key}' (changed: {', '.join(update_data.keys())})",
+        detail={"before": before, "after": update_data},
+    )
     return field
 
 
@@ -164,7 +182,8 @@ def create_option(
     id: int,
     option_in: FieldOptionCreate,
     db: Session = Depends(get_db),
-    admin: AdminUser = Depends(get_current_admin),
+    admin: AdminUser = Depends(require_permission("form:write")),
+    request: Request = None,
 ):
     """Add a new option to an existing select-type field."""
     field = db.query(FormField).filter(FormField.id == id).first()
@@ -189,6 +208,13 @@ def create_option(
     db.add(option)
     db.commit()
     db.refresh(option)
+    record_audit(
+        db, request, "option.create",
+        actor_type="admin", actor_id=admin.id, actor_name=admin.username,
+        target_type="field_option", target_id=option.id,
+        summary=f"Added option '{option.option_value}' to field {id}",
+        detail=option_in.model_dump(),
+    )
     return option
 
 
@@ -201,7 +227,8 @@ def update_option(
     id: int,
     option_in: FieldOptionUpdate,
     db: Session = Depends(get_db),
-    admin: AdminUser = Depends(get_current_admin),
+    admin: AdminUser = Depends(require_permission("form:write")),
+    request: Request = None,
 ):
     """
     Update a field option's label, sort_order, or disable it (enabled=false).
@@ -212,9 +239,17 @@ def update_option(
         raise HTTPException(status_code=404, detail="Option not found")
 
     update_data = option_in.model_dump(exclude_unset=True)
+    before = {k: getattr(option, k) for k in update_data.keys()}
     for key, value in update_data.items():
         setattr(option, key, value)
 
     db.commit()
     db.refresh(option)
+    record_audit(
+        db, request, "option.update",
+        actor_type="admin", actor_id=admin.id, actor_name=admin.username,
+        target_type="field_option", target_id=id,
+        summary=f"Updated option {id} (changed: {', '.join(update_data.keys())})",
+        detail={"before": before, "after": update_data},
+    )
     return option

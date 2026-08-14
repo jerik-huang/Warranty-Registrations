@@ -1,0 +1,90 @@
+INFO:     Started server process [32108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[main] Serving frontend static files from: C:\Users\jerik\Desktop\warranty_registration\frontend\dist
+INFO:     127.0.0.1:58270 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50999 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51001 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51003 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51006 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51010 - "POST /api/warranty-registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51012 - "POST /api/warranty-registrations HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51014 - "GET /api/auth/my-warranties?page=1&page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51019 - "DELETE /api/auth/my-warranties/68 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51029 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51034 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51036 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51038 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51040 - "POST /api/warranty-registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51044 - "POST /api/warranty-registrations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51046 - "GET /api/auth/my-warranties?page=1&page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51049 - "DELETE /api/auth/my-warranties/69 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51052 - "DELETE /api/auth/my-warranties/70 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51092 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51092 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51092 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53168 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54840 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /admin/warranties HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /assets/index-DfUjN2FI.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53119 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53119 - "GET /api/admin/warranties/65 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53119 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54475 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50830 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55459 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55459 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61046 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53650 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63077 - "GET /api/admin/audit-logs?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60163 - "GET /api/admin/audit-logs?page=3&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /api/admin/audit-logs?page=3&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /admin/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /assets/index-DfUjN2FI.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56788 - "GET /api/admin/audit-logs?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50394 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50394 - "GET /api/admin/audit-logs?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62802 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62802 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62231 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54797 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62212 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65020 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56072 - "GET /assets/index-rWie4u2Q.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65020 - "GET /assets/index-CIkfTBXV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65020 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49864 - "DELETE /api/auth/account HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:49692 - "DELETE /api/auth/account HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:49692 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49692 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /admin/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=user HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /admin/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/warranties/72 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55888 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53975 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50319 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50319 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57728 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56101 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56101 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56101 - "GET /api/admin/audit-logs?page=1&page_size=20&actor_type=user HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56101 - "DELETE /api/auth/account HTTP/1.1" 405 Method Not Allowed

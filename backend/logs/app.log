@@ -1,0 +1,6 @@
+2026-08-13 14:22:50,902 INFO     [app.logging_config:155] Logging initialised: file=logs\app.log (rotate at 10000000 bytes, keep 10 backups), level=INFO
+2026-08-13 14:22:50,902 INFO     [verify:5] logging rotation smoke test OK
+2026-08-13 14:26:02,925 INFO     [app.logging_config:158] Logging initialised: file=logs\app.log (rotate at 10000000 bytes, keep 10 backups), level=INFO
+2026-08-13 14:26:02,925 INFO     [uvicorn.error:62] Application startup complete.
+2026-08-13 14:26:02,925 INFO     [uvicorn.error:225] Uvicorn running on http://127.0.0.1:8082 (Press CTRL+C to quit)
+2026-08-13 14:26:11,813 INFO     [uvicorn.access:485] 127.0.0.1:56425 - "GET /api/health HTTP/1.1" 200

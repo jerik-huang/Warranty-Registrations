@@ -1,21 +1,19 @@
 import axios from 'axios'
 
 const TOKEN_KEY = 'warranty_admin_token'
+const USER_TOKEN_KEY = 'warranty_user_token'
 
 /**
- * Axios instance with base configuration.
- * Request interceptor: attach Bearer token from localStorage.
- * Response interceptor: handle 401 by clearing token and redirecting to login.
+ * Admin API client. Attaches the admin JWT (warranty_admin_token) to requests.
  */
 const apiClient = axios.create({
-  baseURL: '/',  // Proxy handles /api -> localhost:8000
+  baseURL: '/', // Proxy (dev) or single-process backend (prod) handles /api
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
   },
 })
 
-// Request interceptor: attach token
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem(TOKEN_KEY)
@@ -24,34 +22,68 @@ apiClient.interceptors.request.use(
     }
     return config
   },
-  (error) => {
-    return Promise.reject(error)
-  }
+  (error) => Promise.reject(error)
 )
 
-// Response interceptor: handle 401
 apiClient.interceptors.response.use(
-  (response) => {
-    return response
-  },
+  (response) => response,
   (error) => {
-    if (error.response) {
-      const { status } = error.response
-
-      // 401 Unauthorized: token expired or invalid
-      if (status === 401) {
-        localStorage.removeItem(TOKEN_KEY)
-
-        // Only redirect if we're on an admin page (avoid redirecting on login page)
-        const currentPath = window.location.pathname
-        if (currentPath.startsWith('/admin') && currentPath !== '/admin/login') {
-          window.location.href = '/admin/login'
-        }
+    if (error.response && error.response.status === 401) {
+      localStorage.removeItem(TOKEN_KEY)
+      const currentPath = window.location.pathname
+      if (currentPath.startsWith('/admin') && currentPath !== '/admin/login') {
+        window.location.href = '/admin/login'
       }
     }
     return Promise.reject(error)
   }
 )
 
-export { TOKEN_KEY }
+/**
+ * User (普通用户) API client. Attached the user JWT (warranty_user_token).
+ * Used by the public warranty submission too, so anonymous requests simply
+ * omit the token while logged-in users get their record linked server-side.
+ */
+const userClient = axios.create({
+  baseURL: '/',
+  timeout: 30000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+})
+
+userClient.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem(USER_TOKEN_KEY)
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+    return config
+  },
+  (error) => Promise.reject(error)
+)
+
+userClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      localStorage.removeItem(USER_TOKEN_KEY)
+      const currentPath = window.location.pathname
+      if (
+        currentPath.startsWith('/user') &&
+        currentPath !== '/user/login' &&
+        currentPath !== '/user/register' &&
+        currentPath !== '/user/forgot-password' &&
+        currentPath !== '/user/reset-password' &&
+        currentPath !== '/user/verify-email'
+      ) {
+        window.location.href = '/user/login'
+      }
+    }
+    return Promise.reject(error)
+  }
+)
+
+export { TOKEN_KEY, USER_TOKEN_KEY }
+export { apiClient, userClient }
 export default apiClient

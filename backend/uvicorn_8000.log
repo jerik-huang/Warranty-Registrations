@@ -1,0 +1,30 @@
+INFO:     Started server process [19384]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[main] Serving frontend static files from: C:\Users\jerik\Desktop\warranty_registration\frontend\dist
+INFO:     127.0.0.1:50567 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50571 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50572 - "GET /api/admin/approval-requests HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50573 - "POST /api/admin/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50574 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50575 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63736 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63736 - "GET /assets/index-KpPx7J1c.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63718 - "GET /assets/index-BP8-_9iv.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63736 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63736 - "GET /vite.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64268 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51440 - "GET /assets/index-BP8-_9iv.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64268 - "GET /assets/index-KpPx7J1c.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64268 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64268 - "GET /vite.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64268 - "GET /admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64268 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51440 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62841 - "GET /admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50454 - "GET /assets/index-BP8-_9iv.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62841 - "GET /assets/index-KpPx7J1c.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50454 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62841 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56322 - "GET /vite.svg HTTP/1.1" 200 OK

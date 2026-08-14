@@ -1,7 +1,7 @@
 """
 FastAPI application entry point.
 
-Creates the FastAPI app, configures CORS (allow all origins),
+Creates the FastAPI app, configures CORS (explicit allowlist),
 registers the three routers (auth, form_config, warranty), provides a
 health-check endpoint, and (when available) serves the built frontend
 from ../frontend/dist so the whole system can run as a single process
@@ -13,14 +13,28 @@ Fixes:
 """
 
 import mimetypes
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import Headers
 
-from app.routers import auth, form_config, warranty
+from app.database import settings, Base, engine
+from app.logging_config import configure_logging
+from app.routers import (
+    auth,
+    form_config,
+    warranty,
+    audit,
+    roles,
+    user_auth,
+    user_warranty,
+    admin_users,
+    approvals,
+)
 
 # Fix MIME types for .js and .css files on Windows
 # (Windows registry sometimes maps .js to text/plain instead of application/javascript)
@@ -28,25 +42,93 @@ mimetypes.add_type("application/javascript", ".js")
 mimetypes.add_type("text/css", ".css")
 mimetypes.add_type("text/javascript", ".mjs")
 
+# Logging (rotation + optional Sentry) is applied inside the lifespan startup
+# hook (below). Doing it there — *after* uvicorn has installed its own default
+# logging — ensures our RotatingFileHandler wins for uvicorn's access/error
+# loggers too, instead of being overwritten by uvicorn's defaults.
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    configure_logging()
+    yield
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Warranty Registration System API",
     description="A warranty registration system with dynamic form configuration.",
     version="1.0.0",
 )
 
-# CORS - allow all origins
+# CORS (S2) - explicit allowlist. A wildcard origin ("*") is incompatible with
+# allow_credentials=True and would be silently rejected by browsers; use the
+# configured allowlist instead (see Settings.cors_origins / env CORS_ORIGINS).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# ---------------------------------------------------------------------------
+# Real client IP / scheme behind a trusted reverse proxy
+# ---------------------------------------------------------------------------
+# NOTE: Starlette 1.x removed its built-in `ProxyHeadersMiddleware`, and uvicorn's
+# `--proxy-headers` is easy to forget at startup. We re-implement the equivalent
+# here so the real client IP and scheme are always correct (rate-limiting and
+# audit-IP logging depend on them), independent of how the process is launched.
+#
+# Security: forwarded headers (X-Forwarded-For / -Proto / -Host) are only honoured
+# when the *direct* connection comes from a trusted proxy host. In the recommended
+# deployment nginx terminates TLS on 127.0.0.1 and proxies to uvicorn on
+# 127.0.0.1, so 127.0.0.1 / ::1 are the trusted hosts. If you proxy from another
+# host, extend TRUSTED_PROXY_HOSTS accordingly.
+TRUSTED_PROXY_HOSTS = {"127.0.0.1", "::1"}
+
+
+class ProxyHeadersMiddleware:
+    """Restore the real client IP and scheme from trusted proxy headers."""
+
+    def __init__(self, app, trusted_hosts=None):
+        self.app = app
+        self.trusted_hosts = set(trusted_hosts) if trusted_hosts else None
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket"):
+            client = scope.get("client")
+            client_host = client[0] if client else None
+            trusted = (self.trusted_hosts is None) or (client_host in self.trusted_hosts)
+            if trusted:
+                headers = Headers(scope=scope)
+                fwd = headers.get("x-forwarded-for")
+                if fwd:
+                    real_ip = fwd.split(",")[0].strip()
+                    port = client[1] if client else 0
+                    scope["client"] = (real_ip, port)
+                proto = headers.get("x-forwarded-proto")
+                if proto:
+                    scope["scheme"] = proto.split(",")[0].strip()
+        await self.app(scope, receive, send)
+
+
+# Registered last -> outermost -> runs first, so downstream code (CORS, routers,
+# rate-limit, audit) sees the corrected client/scheme.
+app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=TRUSTED_PROXY_HOSTS)
+
 # Register routers
 app.include_router(auth.router)
 app.include_router(form_config.router)
 app.include_router(warranty.router)
+app.include_router(audit.router)
+app.include_router(roles.router)
+app.include_router(user_auth.router)
+app.include_router(user_warranty.router)
+app.include_router(admin_users.router)
+app.include_router(approvals.router)
+
+# Ensure all tables exist (idempotent). Creates any tables added after the
+# initial seed run — e.g. approval_requests introduced for the role/permission
+# and admin-management approval workflow.
+Base.metadata.create_all(bind=engine)
 
 
 @app.get("/api/health", summary="Health check")

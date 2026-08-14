@@ -4,12 +4,15 @@ import { Card, Form, Input, Button, message, Typography } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { adminLogin } from '../api'
 import { useAuthStore } from '../store/auth'
+import { useT } from '../i18n'
+import LangSwitcher from '../components/LangSwitcher'
 
 const { Title, Text } = Typography
 
 export default function AdminLogin() {
   const navigate = useNavigate()
   const location = useLocation()
+  const t = useT()
   const [loading, setLoading] = useState(false)
   const setToken = useAuthStore((state) => state.setToken)
 
@@ -20,16 +23,12 @@ export default function AdminLogin() {
     setLoading(true)
     try {
       const data = await adminLogin(values.username, values.password)
-      setToken(data.access_token)
-      message.success('Login successful')
+      setToken(data.access_token, data.role, data.permissions || [])
+      message.success(t('admin.login.success'))
       navigate(from, { replace: true })
     } catch (err) {
-      // FastAPI validation errors return `detail` as an ARRAY of
-      // {loc, msg, type}. Passing that straight to message.error() crashes
-      // React ("Objects are not valid as a React child"), so normalize it
-      // into a readable string first.
       const raw = err?.response?.data?.detail
-      let detail = 'Login failed. Please check your credentials.'
+      let detail = t('admin.login.failed')
       if (typeof raw === 'string') {
         detail = raw
       } else if (Array.isArray(raw)) {
@@ -65,13 +64,22 @@ export default function AdminLogin() {
         }}
         styles={{ body: { padding: '32px 24px' } }}
       >
-        <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <Title level={3} style={{ marginBottom: 8 }}>
-            Admin Login
-          </Title>
-          <Text type="secondary">
-            Sign in to the warranty registration admin panel
-          </Text>
+        <div
+          style={{
+            textAlign: 'center',
+            marginBottom: 24,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+          }}
+        >
+          <div>
+            <Title level={3} style={{ marginBottom: 8 }}>
+              {t('admin.login.title')}
+            </Title>
+            <Text type="secondary">{t('admin.login.subtitle')}</Text>
+          </div>
+          <LangSwitcher width={120} />
         </div>
 
         <Form
@@ -83,27 +91,27 @@ export default function AdminLogin() {
         >
           <Form.Item
             name="username"
-            label="Username"
+            label={t('admin.login.username')}
             rules={[
-              { required: true, message: 'Please enter your username' },
+              { required: true, message: t('admin.login.usernameReq') },
             ]}
           >
             <Input
               prefix={<UserOutlined />}
-              placeholder="Enter username"
+              placeholder={t('admin.login.username')}
             />
           </Form.Item>
 
           <Form.Item
             name="password"
-            label="Password"
+            label={t('admin.login.password')}
             rules={[
-              { required: true, message: 'Please enter your password' },
+              { required: true, message: t('admin.login.passwordReq') },
             ]}
           >
             <Input.Password
               prefix={<LockOutlined />}
-              placeholder="Enter password"
+              placeholder={t('admin.login.password')}
             />
           </Form.Item>
 
@@ -114,14 +122,14 @@ export default function AdminLogin() {
               block
               loading={loading}
             >
-              Sign In
+              {t('admin.login.signIn')}
             </Button>
           </Form.Item>
         </Form>
 
         <div style={{ marginTop: 24, textAlign: 'center' }}>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Default credentials: admin / admin123
+            {t('admin.login.defaultCreds')}
           </Text>
         </div>
       </Card>

@@ -1,8 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/ui/Button'
+import { useT } from '../i18n'
 
 export default function SuccessPage() {
   const navigate = useNavigate()
+  const t = useT()
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
@@ -26,12 +28,10 @@ export default function SuccessPage() {
 
         {/* Message */}
         <h1 className="text-2xl font-bold text-gray-900 mb-3">
-          保修登记资料已提交
+          {t('success.title')}
         </h1>
         <p className="text-sm text-gray-600 mb-8">
-          Your warranty registration has been submitted successfully. We will
-          process your registration and contact you if any further information is
-          needed.
+          {t('success.desc')}
         </p>
 
         {/* Actions */}
@@ -41,7 +41,7 @@ export default function SuccessPage() {
             size="lg"
             onClick={() => navigate('/warranty')}
           >
-            Return to Form
+            {t('warranty.backToForm')}
           </Button>
         </div>
       </div>

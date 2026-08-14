@@ -1,0 +1,22 @@
+const { chromium } = require('playwright-core');
+const BASE = 'http://localhost:8001';
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const page = await browser.newPage();
+  page.on('console', (m) => console.log('CONSOLE', m.type(), m.text()));
+  page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+  await page.goto(`${BASE}/admin/login`, { waitUntil: 'networkidle' });
+  await page.getByPlaceholder('Username').fill('admin');
+  await page.getByPlaceholder('Password').fill('admin123');
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.waitForTimeout(1500);
+  console.log('URL after login:', page.url());
+  await page.goto(`${BASE}/admin/roles`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2000);
+  console.log('URL roles:', page.url());
+  const body = await page.evaluate(() => document.body.innerText.slice(0, 600));
+  console.log('--- BODY TEXT ---\n' + body);
+  const buttons = await page.evaluate(() => Array.from(document.querySelectorAll('button')).map(b => b.innerText.trim()).filter(Boolean));
+  console.log('--- BUTTONS ---\n' + JSON.stringify(buttons.slice(0, 30)));
+  await browser.close().catch(()=>{});
+})();

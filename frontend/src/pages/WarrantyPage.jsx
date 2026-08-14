@@ -1,6 +1,10 @@
-import { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect, useCallback, Fragment } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
 import { getPublicForm, submitWarranty } from '../api'
+import { useUserStore } from '../store/user'
+import { useT, t as translate } from '../i18n'
+import LangSwitcher from '../components/LangSwitcher'
+import SearchSelectField from '../components/SearchSelectField'
 import Input from '../components/ui/Input'
 import Textarea from '../components/ui/Textarea'
 import Select from '../components/ui/Select'
@@ -14,8 +18,51 @@ const PHONE_RE = /^[\d\s\-\+\(\)]+$/
 // Show search box when options exceed this count
 const SEARCH_THRESHOLD = 6
 
+// Map standard backend field keys to i18n keys so the form follows the language
+// selector instead of rendering the backend's static English label/placeholder/
+// help text. Falls back to the backend string when a field_key has no entry
+// here (so admin-added custom fields keep working).
+const FIELD_I18N = {
+  name: { label: 'warranty.field.name', placeholder: 'warranty.field.namePlaceholder' },
+  email: { label: 'warranty.field.email', placeholder: 'warranty.field.emailPlaceholder' },
+  phone: { label: 'warranty.field.phone', placeholder: 'warranty.field.phonePlaceholder' },
+  platform: { label: 'warranty.field.platform', placeholder: 'warranty.field.platformPlaceholder' },
+  product: { label: 'warranty.field.product', placeholder: 'warranty.field.productPlaceholder' },
+  sn_code: { label: 'warranty.field.snCode', placeholder: 'warranty.field.snCodePlaceholder', help: 'warranty.field.snCodeHelp' },
+}
+
+const fieldLabel = (field, t) => {
+  const key = FIELD_I18N[field.field_key]?.label
+  return (key && t(key)) || field.label
+}
+const fieldPlaceholder = (field, t) => {
+  const key = FIELD_I18N[field.field_key]?.placeholder
+  return (key && t(key)) || field.placeholder || ''
+}
+const fieldHelpText = (field, t) => {
+  const key = FIELD_I18N[field.field_key]?.help
+  return (key && t(key)) || field.help_text || ''
+}
+
 export default function WarrantyPage() {
   const navigate = useNavigate()
+  const t = useT()
+  const userLoggedIn = useUserStore((s) => !!s.token)
+  const userEmail = useUserStore((s) => s.email)
+  const userDisplayName = useUserStore((s) => s.displayName)
+  const userPhone = useUserStore((s) => s.phone)
+
+  // For a logged-in user, surface their own name/email/phone as the placeholder
+  // of the corresponding warranty fields (box stays empty; backend fills the
+  // value on submit if left unchanged). Falls back to the i18n placeholder.
+  const prefillPlaceholder = (field) => {
+    if (userLoggedIn) {
+      if (field.field_key === 'name' && userDisplayName) return userDisplayName
+      if (field.field_key === 'email' && userEmail) return userEmail
+      if (field.field_key === 'phone' && userPhone) return userPhone
+    }
+    return fieldPlaceholder(field, t)
+  }
 
   const [fields, setFields] = useState([])
   const [loading, setLoading] = useState(true)
@@ -25,6 +72,67 @@ export default function WarrantyPage() {
   const [submitError, setSubmitError] = useState(null)
   const [searchTerms, setSearchTerms] = useState({})
 
+  // --- U3: first-visit operation guide (zero-dependency, localStorage once) ---
+  const GUIDE_KEY = 'warranty_guide_v1'
+  const GUIDE_STEPS = [
+    { sel: '#warranty-form-card', text: t('warranty.guideStep1') },
+    { sel: '[data-required="true"]', text: t('warranty.guideStep2') },
+    { sel: '#warranty-submit-btn', text: t('warranty.guideStep3') },
+  ]
+  const [tourOpen, setTourOpen] = useState(false)
+  const [tourStep, setTourStep] = useState(0)
+
+  const clearHighlight = () => {
+    document.querySelectorAll('[data-tour-highlight]').forEach((el) => {
+      el.removeAttribute('data-tour-highlight')
+      el.style.outline = ''
+      el.style.position = ''
+      el.style.zIndex = ''
+      el.style.borderRadius = ''
+    })
+  }
+  const applyHighlight = (sel) => {
+    clearHighlight()
+    const el = document.querySelector(sel)
+    if (!el) return
+    el.setAttribute('data-tour-highlight', 'true')
+    el.style.outline = '2px solid #1677ff'
+    el.style.outlineOffset = '2px'
+    el.style.position = 'relative'
+    el.style.zIndex = '1001'
+    el.style.borderRadius = '8px'
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+  const closeTour = (markSeen = true) => {
+    setTourOpen(false)
+    clearHighlight()
+    if (markSeen) {
+      try { localStorage.setItem(GUIDE_KEY, '1') } catch (e) { /* ignore */ }
+    }
+  }
+  const startTour = () => {
+    setTourStep(0)
+    setTourOpen(true)
+  }
+
+  // Auto-open the guide on a user's first visit (once only).
+  useEffect(() => {
+    if (!loading && fields.length > 0 && !localStorage.getItem(GUIDE_KEY)) {
+      startTour()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, fields])
+
+  // Apply / clear the highlight whenever the tour step changes.
+  useEffect(() => {
+    if (tourOpen) {
+      applyHighlight(GUIDE_STEPS[tourStep].sel)
+    } else {
+      clearHighlight()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourOpen, tourStep])
+
   // Fetch form configuration
   useEffect(() => {
     let active = true
@@ -32,10 +140,8 @@ export default function WarrantyPage() {
     getPublicForm()
       .then((data) => {
         if (!active) return
-        // Sort by sort_order (API already sorts, but ensure)
         const sorted = [...data].sort((a, b) => a.sort_order - b.sort_order)
         setFields(sorted)
-        // Initialize values
         const initialValues = {}
         for (const field of sorted) {
           if (field.field_type === 'multi_select') {
@@ -48,9 +154,7 @@ export default function WarrantyPage() {
       })
       .catch((err) => {
         if (!active) return
-        setSubmitError(
-          'Failed to load form configuration. Please refresh the page and try again.'
-        )
+        setSubmitError(t('warranty.formLoadError'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -98,20 +202,31 @@ export default function WarrantyPage() {
       (Array.isArray(value) && value.length === 0)
 
     if (field.required && is_empty) {
-      return `${field.label} is required`
+      // A logged-in user's name/email/phone are pre-filled from their account
+      // on submit (shown as placeholders). An empty box with a known value is
+      // therefore valid — the backend will supply the value.
+      if (
+        userLoggedIn &&
+        ((field.field_key === 'name' && userDisplayName) ||
+          (field.field_key === 'email' && userEmail) ||
+          (field.field_key === 'phone' && userPhone))
+      ) {
+        return null
+      }
+      return `${fieldLabel(field, t)} ${t('warranty.isRequired')}`
     }
 
     if (is_empty) return null
 
     if (field.field_type === 'email') {
       if (typeof value !== 'string' || !EMAIL_RE.test(value)) {
-        return `Invalid email format for ${field.label}`
+        return `${fieldLabel(field, t)} ${t('warranty.invalidEmailSuffix')}`
       }
     }
 
     if (field.field_type === 'phone') {
       if (typeof value !== 'string' || !PHONE_RE.test(value)) {
-        return `Invalid phone format for ${field.label}`
+        return `${fieldLabel(field, t)} ${t('warranty.invalidPhoneSuffix')}`
       }
     }
 
@@ -138,7 +253,6 @@ export default function WarrantyPage() {
 
     const newErrors = validateAll()
     if (Object.keys(newErrors).length > 0) {
-      // Scroll to first error
       const firstErrorKey = Object.keys(newErrors)[0]
       if (firstErrorKey) {
         const el = document.querySelector(`[data-field-key="${firstErrorKey}"]`)
@@ -153,11 +267,10 @@ export default function WarrantyPage() {
       navigate('/warranty/success')
     } catch (err) {
       const detail =
-        err?.response?.data?.detail || 'Submission failed. Please try again.'
+        err?.response?.data?.detail || t('warranty.submitFailed')
       setSubmitError(
-        typeof detail === 'string' ? detail : 'Submission failed. Please try again.'
+        typeof detail === 'string' ? detail : t('warranty.submitFailed')
       )
-      // Values are preserved (not cleared) so user can retry
     } finally {
       setSubmitting(false)
     }
@@ -169,7 +282,7 @@ export default function WarrantyPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mb-3"></div>
-          <p className="text-gray-600 text-sm">Loading form...</p>
+          <p className="text-gray-600 text-sm">{t('warranty.loading')}</p>
         </div>
       </div>
     )
@@ -181,11 +294,10 @@ export default function WarrantyPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="text-center max-w-md">
           <h2 className="text-xl font-semibold text-gray-900 mb-2">
-            Form Not Available
+            {t('warranty.formNotAvailable')}
           </h2>
           <p className="text-gray-600 text-sm">
-            The warranty registration form is not currently available. Please try
-            again later.
+            {t('warranty.formNotAvailableDesc')}
           </p>
         </div>
       </div>
@@ -194,29 +306,106 @@ export default function WarrantyPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-6 px-4 sm:py-12">
+      {/* Top navigation: account entry + language switcher.
+          Keep it above the first-visit tour overlay (z-[1000]) so the
+          language switcher stays reachable on a user's first visit. */}
+      <div className="relative z-[1100] mx-auto mb-4 flex max-w-2xl items-center justify-between">
+        <Link to="/warranty" className="text-sm font-semibold text-gray-900">
+          {t('warranty.navTitle')}
+        </Link>
+        <div className="flex items-center gap-3">
+          <LangSwitcher width={130} />
+          <div className="text-sm">
+            {userLoggedIn ? (
+              <Link
+                to="/user/dashboard"
+                className="text-blue-600 hover:underline"
+              >
+                {t('common.myAccount')}
+                {userDisplayName || userEmail ? `（${userDisplayName || userEmail}）` : ''}
+              </Link>
+            ) : (
+              <span className="space-x-3">
+                <Link to="/user/login" className="text-gray-700 hover:underline">
+                  {t('warranty.loginPrompt')}
+                </Link>
+                <Link
+                  to="/user/register"
+                  className="rounded bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700"
+                >
+                  {t('warranty.registerPrompt')}
+                </Link>
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto max-w-2xl">
         {/* Header */}
         <div className="mb-6 text-center sm:mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-            Warranty Registration
+            {t('warranty.title')}
           </h1>
           <p className="mt-2 text-sm text-gray-600">
-            Please fill in the information below to register your product warranty.
+            {t('warranty.subtitle')}
           </p>
         </div>
 
         {/* Form Card */}
-        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <div id="warranty-form-card" className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            {/* U3: submission stepper */}
+            <div className="mb-4 flex items-center justify-center gap-1.5 text-xs sm:text-sm">
+              {[
+                t('warranty.stepper'),
+                t('warranty.stepperSubmit'),
+                t('warranty.stepperDone'),
+              ].map((label, i) => {
+                const stepNow = submitting ? 1 : 0
+                const active = i === stepNow
+                const done = i < stepNow
+                return (
+                  <Fragment key={label}>
+                    <span
+                      className={
+                        'flex items-center gap-1.5 ' +
+                        (active
+                          ? 'text-blue-600 font-medium'
+                          : done
+                          ? 'text-green-600'
+                          : 'text-gray-400')
+                      }
+                    >
+                      <span
+                        className={
+                          'flex h-5 w-5 items-center justify-center rounded-full text-[10px] ' +
+                          (active
+                            ? 'bg-blue-600 text-white'
+                            : done
+                            ? 'bg-green-600 text-white'
+                            : 'bg-gray-200 text-gray-500')
+                        }
+                      >
+                        {done ? '✓' : i + 1}
+                      </span>
+                      {label}
+                    </span>
+                    {i < 2 && <span className="text-gray-300">→</span>}
+                  </Fragment>
+                )
+              })}
+            </div>
+
             {fields.map((field) => {
               const error = errors[field.field_key]
               const value = values[field.field_key]
 
               return (
-                <div key={field.id} data-field-key={field.field_key}>
+                <div key={field.id} data-field-key={field.field_key} data-required={field.required}>
                   {/* Label */}
                   <Label className="block mb-1.5">
-                    {field.label}
+                    {fieldLabel(field, t)}
                     {field.required && <span className="text-red-500 ml-0.5">*</span>}
                   </Label>
 
@@ -225,7 +414,7 @@ export default function WarrantyPage() {
                     <Input
                       type="text"
                       value={value || ''}
-                      placeholder={field.placeholder || ''}
+                      placeholder={prefillPlaceholder(field)}
                       onChange={(e) =>
                         handleTextChange(field.field_key, e.target.value)
                       }
@@ -237,7 +426,7 @@ export default function WarrantyPage() {
                   {field.field_type === 'textarea' && (
                     <Textarea
                       value={value || ''}
-                      placeholder={field.placeholder || ''}
+                      placeholder={prefillPlaceholder(field)}
                       onChange={(e) =>
                         handleTextChange(field.field_key, e.target.value)
                       }
@@ -251,7 +440,7 @@ export default function WarrantyPage() {
                     <Input
                       type="email"
                       value={value || ''}
-                      placeholder={field.placeholder || ''}
+                      placeholder={prefillPlaceholder(field)}
                       onChange={(e) =>
                         handleTextChange(field.field_key, e.target.value)
                       }
@@ -264,7 +453,7 @@ export default function WarrantyPage() {
                     <Input
                       type="tel"
                       value={value || ''}
-                      placeholder={field.placeholder || ''}
+                      placeholder={prefillPlaceholder(field)}
                       onChange={(e) =>
                         handleTextChange(field.field_key, e.target.value)
                       }
@@ -288,6 +477,19 @@ export default function WarrantyPage() {
                     />
                   )}
 
+                  {field.field_type === 'search_select' && (
+                    <SearchSelectField
+                      options={field.options || []}
+                      value={value}
+                      placeholder={prefillPlaceholder(field)}
+                      error={!!error}
+                      ariaInvalid={!!error}
+                      onChange={(val) =>
+                        handleSelectChange(field.field_key, val)
+                      }
+                    />
+                  )}
+
                   {field.field_type === 'multi_select' && (
                     <MultiSelectField
                       field={field}
@@ -303,9 +505,9 @@ export default function WarrantyPage() {
                   )}
 
                   {/* Help text */}
-                  {field.help_text && (
+                  {fieldHelpText(field, t) && (
                     <p className="mt-1 text-xs text-gray-500">
-                      {field.help_text}
+                      {fieldHelpText(field, t)}
                     </p>
                   )}
 
@@ -327,6 +529,7 @@ export default function WarrantyPage() {
             {/* Submit button */}
             <div className="pt-2">
               <Button
+                id="warranty-submit-btn"
                 type="submit"
                 size="lg"
                 className="w-full"
@@ -335,10 +538,10 @@ export default function WarrantyPage() {
                 {submitting ? (
                   <span className="flex items-center justify-center">
                     <span className="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                    Submitting...
+                    {t('warranty.submitting')}
                   </span>
                 ) : (
-                  'Submit Registration'
+                  t('warranty.submit')
                 )}
               </Button>
             </div>
@@ -347,10 +550,75 @@ export default function WarrantyPage() {
 
         {/* Footer */}
         <p className="mt-6 text-center text-xs text-gray-400">
-          Your information is protected and will only be used for warranty
-          purposes.
+          {t('warranty.footerNote')}
         </p>
       </div>
+
+      {/* U3: re-open guide button (hidden while the tour is open) */}
+      {!tourOpen && (
+        <button
+          type="button"
+          onClick={startTour}
+          aria-label={t('warranty.guideReplay')}
+          title={t('warranty.guideReplay')}
+          className="fixed bottom-5 right-5 z-[1100] flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white shadow-lg transition-colors hover:bg-blue-700"
+        >
+          ?
+        </button>
+      )}
+
+      {/* U3: first-visit tour overlay */}
+      {tourOpen && (
+        <Fragment>
+          <div className="fixed inset-0 z-[1000] bg-black/40" />
+          <div className="fixed inset-x-0 bottom-0 z-[1002] flex justify-center p-4">
+            <div className="w-full max-w-md rounded-lg bg-white p-4 shadow-xl">
+              <p className="text-sm text-gray-700">
+                {GUIDE_STEPS[tourStep].text}
+              </p>
+              <div className="mt-3 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => closeTour(true)}
+                  className="text-xs text-gray-400 hover:text-gray-600"
+                >
+                  {t('warranty.guideSkip')}
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setTourStep((s) => Math.max(0, s - 1))}
+                    disabled={tourStep === 0}
+                    className="rounded px-3 py-1 text-sm text-gray-600 disabled:opacity-40"
+                  >
+                    {t('warranty.guidePrev')}
+                  </button>
+                  {tourStep < GUIDE_STEPS.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setTourStep((s) => s + 1)}
+                      className="rounded bg-blue-600 px-3 py-1 text-sm text-white"
+                    >
+                      {t('warranty.guideNext')}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => closeTour(true)}
+                      className="rounded bg-blue-600 px-3 py-1 text-sm text-white"
+                    >
+                      {t('warranty.guideDone')}
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="mt-2 text-center text-[10px] text-gray-300">
+                {tourStep + 1} / {GUIDE_STEPS.length}
+              </div>
+            </div>
+          </div>
+        </Fragment>
+      )}
     </div>
   )
 }
@@ -385,7 +653,7 @@ function SingleSelectField({
       {showSearch && (
         <Input
           type="text"
-          placeholder="Search options..."
+          placeholder={translate('warranty.searchOptions')}
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
           className="mb-2"
@@ -397,7 +665,7 @@ function SingleSelectField({
         aria-invalid={error}
         className={error ? 'border-red-500' : ''}
       >
-        <option value="">Please select...</option>
+        <option value="">{translate('wc.selectPlaceholder')}</option>
         {filteredOptions.map((opt) => (
           <option key={opt.id} value={opt.option_value}>
             {opt.option_label}
@@ -405,7 +673,9 @@ function SingleSelectField({
         ))}
       </Select>
       {showSearch && filteredOptions.length === 0 && (
-        <p className="mt-1 text-xs text-gray-400">No matching options found.</p>
+        <p className="mt-1 text-xs text-gray-400">
+          {translate('warranty.noMatchingOptions')}
+        </p>
       )}
     </div>
   )
@@ -435,7 +705,7 @@ function MultiSelectField({ field, value, onChange }) {
       {showSearch && (
         <Input
           type="text"
-          placeholder="Search options..."
+          placeholder={translate('warranty.searchOptions')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="mb-2"
@@ -460,7 +730,9 @@ function MultiSelectField({ field, value, onChange }) {
           )
         })}
         {filteredOptions.length === 0 && (
-          <p className="text-xs text-gray-400 py-1">No matching options found.</p>
+          <p className="text-xs text-gray-400 py-1">
+            {translate('warranty.noMatchingOptions')}
+          </p>
         )}
       </div>
     </div>

@@ -3,6 +3,7 @@ Pydantic schemas (request / response models) for the warranty registration API.
 """
 
 import json
+import re
 from datetime import datetime
 from enum import Enum
 from typing import Any, Optional
@@ -30,6 +31,8 @@ class FieldType(str, Enum):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    role: Optional[str] = None
+    permissions: list[str] = []
 
 
 class LoginRequest(BaseModel):
@@ -131,6 +134,24 @@ class WarrantyListOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class WarrantyUpdate(BaseModel):
+    """Admin update payload for a warranty registration.
+
+    All dedicated-column fields are optional. `answers_json` is an optional
+    full replacement of the stored answer snapshot (a list of
+    {key, label, value, displayValue} dicts). When provided it drives both the
+    snapshot and the synced dedicated columns.
+    """
+
+    name: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    platform_value: Optional[str] = None
+    product_value: Optional[str] = None
+    sn_code: Optional[str] = None
+    answers_json: Optional[Any] = None
+
+
 class WarrantyDetailOut(BaseModel):
     id: int
     name: Optional[str] = None
@@ -173,3 +194,109 @@ class WarrantyListResponse(BaseModel):
     page: int
     page_size: int
     items: list[WarrantyListOut]
+
+
+# ---------------------------------------------------------------------------
+# Audit log schemas
+# ---------------------------------------------------------------------------
+
+class AuditLogOut(BaseModel):
+    id: int
+    actor_type: str
+    actor_id: Optional[int] = None
+    actor_name: Optional[str] = None
+    action: str
+    target_type: Optional[str] = None
+    target_id: Optional[str] = None
+    summary: Optional[str] = None
+    detail_json: Optional[Any] = None
+    ip: Optional[str] = None
+    user_agent: Optional[str] = None
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+    @field_validator("detail_json", mode="before")
+    @classmethod
+    def parse_detail_json(cls, v):
+        """Parse the JSON string stored in the DB into a Python object."""
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except (json.JSONDecodeError, TypeError):
+                return None
+        return v
+
+
+class AuditLogListResponse(BaseModel):
+    """Paginated response wrapper for audit-log listings."""
+    total: int
+    page: int
+    page_size: int
+    items: list[AuditLogOut]
+
+
+# ---------------------------------------------------------------------------
+# Regular user (普通用户) schemas
+# ---------------------------------------------------------------------------
+
+class UserRegisterRequest(BaseModel):
+    """Public registration payload for a regular end-user account."""
+    email: str
+    password: str
+    display_name: Optional[str] = None
+    phone: Optional[str] = None
+
+    @field_validator("email")
+    @classmethod
+    def _validate_email(cls, v: str) -> str:
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", v or ""):
+            raise ValueError("Invalid email format")
+        return v
+
+
+class UserMeOut(BaseModel):
+    """The current user's own profile (returned by /api/auth/me)."""
+    id: int
+    email: str
+    display_name: Optional[str] = None
+    phone: Optional[str] = None
+    is_verified: bool = False
+    status: str = "active"
+    created_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserRegisterOut(BaseModel):
+    """Registration response. Includes a dev/站内版 verification token because
+    no email channel is configured yet (would be emailed once SMTP is ready)."""
+    id: int
+    email: str
+    display_name: Optional[str] = None
+    phone: Optional[str] = None
+    is_verified: bool = False
+    status: str = "active"
+    created_at: Optional[datetime] = None
+    verify_token: Optional[str] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
+
+class VerifyEmailRequest(BaseModel):
+    token: str
+
+
+class UserAccountDeleteRequest(BaseModel):
+    """Self-service account deletion payload – re-verify password before delete."""
+
+    password: str

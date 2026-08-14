@@ -1,0 +1,64 @@
+INFO:     Started server process [13612]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[main] Serving frontend static files from: C:\Users\jerik\Desktop\warranty_registration\frontend\dist
+INFO:     127.0.0.1:60354 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60367 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60369 - "GET /api/admin/roles HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60371 - "POST /api/auth/forgot-password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60373 - "POST /api/auth/forgot-password HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53781 - "GET /admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53781 - "GET /assets/index-BcfePHfq.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /assets/index-BP8-_9iv.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51352 - "GET /vite.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53781 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55291 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/approval-requests?status=pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55291 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55291 - "GET /api/admin/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/admins HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/approval-requests?status=pending HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64596 - "GET /api/admin/audit-logs?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55298 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57683 - "GET /admin/audit-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64390 - "GET /assets/index-BP8-_9iv.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:57683 - "GET /assets/index-BcfePHfq.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64390 - "GET /vite.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57683 - "GET /api/admin/audit-logs?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57683 - "GET /user/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57683 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57683 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58868 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58868 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56818 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56818 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56818 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56050 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "GET /api/admin/form-fields HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59847 - "POST /api/auth/register HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:65139 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59652 - "POST /api/auth/verify-email HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58155 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58155 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53989 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53116 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61562 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61562 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57464 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49259 - "GET /warranty HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49259 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /warranty HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /api/form HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /api/auth/my-warranties?page=1&page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /admin/warranties HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64419 - "GET /api/admin/warranties?page=1&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61868 - "GET /api/admin/form-fields HTTP/1.1" 200 OK

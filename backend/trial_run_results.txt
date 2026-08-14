@@ -1,0 +1,65 @@
+系统试运行结果  时间戳=1786604512  实例=http://127.0.0.1:8030
+总用例: 62  通过: 62  失败: 0
+
+[PASS] U-01 注册 :: status=201 id=47 has_token=True
+[PASS] U-02 重复邮箱注册 :: status=409
+[PASS] U-03 弱密码注册 :: status=422
+[PASS] U-04 邮箱验证 :: status=200 email=qa_user_1786604512@example.com
+[PASS] U-04b 验证token一次性 :: status=400
+[PASS] U-05 用户登录 :: token=OK
+[PASS] U-06 错误密码登录 :: status=401
+[PASS] U-07 获取个人信息 :: status=200 email=qa_user_1786604512@example.com
+[PASS] U-08 登出且旧token失效 :: logout=200 旧token=401
+[PASS] U-09 忘记密码(不泄露token) :: status=200 has_reset_token=False
+[PASS] U-10 重置密码 :: reset=200 旧密码=401 新密码=200
+[PASS] U-11 提交保修登记(登录) :: status=201 id=93
+[PASS] U-12 缺必填字段(匿名) :: status=422 detail={"detail": "Field 'Email' is required"}
+[PASS] U-12b 登录态缺省字段预填 :: status=201 id=94（预填 email/phone 应为本人在册值）
+[PASS] U-12c 预填值校验 :: status=200 email=qa_user_1786604512@example.com
+[PASS] U-13 序列号查重 :: status=409
+[PASS] U-14 匿名提交 :: status=201 id=95
+[PASS] U-15 我的保修列表 :: status=200 total=2 含新记录=True
+[PASS] U-16 我的保修详情 :: status=200
+[PASS] U-17 越权访问他人保修 :: status=403
+[PASS] U-18 编辑保留原值 :: status=200 phone=13700137000 name=QA Tester
+[PASS] U-19 编辑SN冲突 :: status=409
+[PASS] U-20 删除保修 :: delete=200 再查=404
+[PASS] U-21 越权删除 :: status=403
+[PASS] P-00 admin登录(前置) :: token=OK
+[PASS] P-00b viewer登录(前置) :: token=OK
+[PASS] P-01 普通用户token访问管理接口 :: status=401
+[PASS] P-02 无token访问管理接口 :: status=401
+[PASS] P-03 viewer写操作被拒 :: status=403
+[PASS] P-04 viewer导出被拒 :: status=403
+[PASS] P-05 viewer读操作允许 :: status=200
+[PASS] P-06 viewer审批被拒 :: status=403
+[PASS] P-07 admin token访问用户接口被拒 :: status=401
+[PASS] P-08 伪造token被拒 :: status=401
+[PASS] P-09 已删除保修详情404 :: owner删除=200 admin再查=404
+[PASS] A-01 管理员登录(super/viewer) :: 两账号均登录
+[PASS] A-02 管理员错误密码 :: status=401
+[PASS] A-03 管理员登出+旧token失效 :: logout=200 旧token=401
+[PASS] A-04 保修列表分页 :: status=200 total=30 耗时=31ms
+[PASS] A-05 保修搜索(SN) :: status=200 total=1 命中=True 耗时=5ms
+[PASS] A-06 保修详情 :: status=200 answers_json_is_list=True
+[PASS] A-07 管理员登记保修 :: status=201 id=97
+[PASS] A-08 管理员编辑保修 :: status=200 phone=13400134000
+[PASS] A-09 管理员删除保修 :: status=200
+[PASS] A-10 导出CSV :: status=200 BOM=True 含表头=True 耗时=10ms
+[PASS] A-11 导出XLSX :: status=200 magic=PK(True) 耗时=59ms
+[PASS] A-12 角色列表含id :: status=200 角色数=4
+[PASS] A-13 新建角色->pending :: status=202 req_id=54 roles表落地数=0
+[PASS] A-14 编辑角色->pending :: status=202
+[PASS] A-15 系统角色权限编辑被拒 :: status=400
+[PASS] A-16 管理员列表 :: status=200 数量=4
+[PASS] A-17 新建管理员->pending :: status=202 req_id=56 admin_users落地数=0
+[PASS] P-10 重复pending防重 :: status=409
+[PASS] A-19 审批列表 :: status=200 pending数=35
+[PASS] A-21 拒绝审批 :: status=200 status=rejected
+[PASS] A-20 批准角色审批->落地 :: status=200 req_status=approved roles落地=1
+[PASS] A-20b 批准管理员审批->落地可登录 :: status=200 新管理员登录=OK
+[PASS] A-18 编辑管理员->pending :: status=202 target_id=22
+[PASS] A-22 非super_admin审批被拒 :: status=403
+[PASS] A-23 审计日志查询 :: status=200 total=14
+[PASS] A-24 公开表单配置 :: status=200 fields=['email', 'name', 'phone', 'platform', 'product', 'qa_field_1786604292', 'qa_field_1786604408', 'sn_code']
+[PASS] A-25 表单字段管理(读/建/改) :: list=200 create=201 id=11 patch=200

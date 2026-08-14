@@ -1,0 +1,7 @@
+﻿提交时间,Name,Email,Phone,Platform,Product,SN Code
+2026-08-07 07:42:12,jerik,jerik_huang@163.com,16666666666,eBay,001,321
+2026-08-06 02:18:14,黄哲,jerik_huang@163.com,13534112799,Amazon,001,123
+2026-08-06 02:11:48,UI Fix User,ui@test.com,13600136000,eBay,002,SN-UI-0004
+2026-08-06 02:09:12,PostFix User,postfix@test.com,13700137000,Amazon,001,SN-FIX-0003
+2026-08-04 10:28:02,Proxy Test,proxy@test.com,13900139000,eBay,002,SN-PROXY-0002
+2026-08-04 10:27:47,Test User,test@example.com,13800138000,Amazon,001,SN-TEST-0001
